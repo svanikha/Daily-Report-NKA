@@ -39,6 +39,58 @@ Color get latarLuar => switch (temaAktif.value) {
       TemaApp.terang => const Color(0xFFE3E9E6),
     };
 
+/// Palet warna gambar laporan harian PC, mengikuti tema yang dipilih.
+class WarnaLaporan {
+  final Color latar, tinta, redup, aksen, tint, garis, panel, zebra, batas;
+  const WarnaLaporan({
+    required this.latar,
+    required this.tinta,
+    required this.redup,
+    required this.aksen,
+    required this.tint,
+    required this.garis,
+    required this.panel,
+    required this.zebra,
+    required this.batas,
+  });
+}
+
+WarnaLaporan get warnaLaporan => switch (temaAktif.value) {
+      TemaApp.terang => const WarnaLaporan(
+          latar: Colors.white,
+          tinta: Color(0xFF1B2421),
+          redup: Color(0xFF66736E),
+          aksen: brandGreen,
+          tint: Color(0xFFF1F8F4),
+          garis: Color(0xFFE4E9E7),
+          panel: Color(0xFFF1F4F3),
+          zebra: Color(0xFFFAFBFB),
+          batas: Color(0xFFDDE3E1),
+        ),
+      TemaApp.reno => const WarnaLaporan(
+          latar: Color(0xFFFAFCFF),
+          tinta: Color(0xFF1A2233),
+          redup: Color(0xFF5F6B80),
+          aksen: renoBlue,
+          tint: Color(0xFFEAF1FD),
+          garis: Color(0xFFDCE6F7),
+          panel: Color(0xFFEEF3FC),
+          zebra: Color(0xFFF6F9FE),
+          batas: Color(0xFFD3DEF2),
+        ),
+      TemaApp.gelap => const WarnaLaporan(
+          latar: Color(0xFF1C2220),
+          tinta: Color(0xFFE8ECEA),
+          redup: Color(0xFF9AA5A0),
+          aksen: Color(0xFF2E9E6A),
+          tint: Color(0xFF22302A),
+          garis: Color(0xFF2E3833),
+          panel: Color(0xFF242B28),
+          zebra: Color(0xFF202725),
+          batas: Color(0xFF34403B),
+        ),
+    };
+
 const _kunci = 'tema_app';
 
 Future<void> muatTema() async {
