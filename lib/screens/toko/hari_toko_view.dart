@@ -12,6 +12,7 @@ import '../../widgets/kewajiban_card.dart';
 import '../../widgets/kontribusi_kategori.dart';
 import '../../widgets/kontribusi_tipe.dart';
 import '../../widgets/pengingat_pc.dart';
+import '../../widgets/reno17.dart';
 import '../../widgets/sell_out_card.dart';
 import '../../widgets/widgets.dart';
 import '../pc/istirahat_card.dart';
@@ -139,6 +140,14 @@ class HariTokoViewState extends State<HariTokoView> {
           onTapHp: () => _open(PenjualanBulanScreen(toko: t, tipe: 'HP')),
           onTapIot: () => _open(PenjualanBulanScreen(toko: t, tipe: 'IOT')),
           onTapFokus: (f) => _open(RiwayatFokusScreen(storeId: t.storeId, tanggal: t.tanggal, fokus: f, judul: t.toko)),
+        ),
+        Reno17Card(
+          key: ValueKey('r17-${t.storeId}-${t.tgl}'),
+          storeId: t.storeId,
+          tanggal: t.tanggal,
+          namaToko: t.toko,
+          rev: _rev,
+          bolehInput: me.isPc || me.isTl || me.isPic,
         ),
         if (t.punyaPc)
           InsentifHariCard(

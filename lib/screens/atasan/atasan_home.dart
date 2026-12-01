@@ -17,6 +17,7 @@ import '../../widgets/kontribusi_bayar.dart';
 import '../../widgets/kontribusi_kategori.dart';
 import '../../widgets/kontribusi_tipe.dart';
 import '../../widgets/pengingat_pc.dart';
+import '../../widgets/reno17.dart';
 import '../../widgets/sell_out_card.dart';
 import '../../widgets/status_online.dart';
 import '../../widgets/widgets.dart';
@@ -295,6 +296,14 @@ class _AtasanHomeState extends State<AtasanHome> {
         tanggal: _tanggal,
         judul: namaFilter ?? (me.isPic ? 'semua toko' : 'area ${me.area}'),
         cadangan: _progressLama(unitBulan, targetUnit, valueBulan, targetValue),
+      ),
+      Reno17Card(
+        key: ValueKey('r17-$_filterStore-${ymd(_tanggal)}'),
+        rev: _rev,
+        storeId: _filterStore,
+        tanggal: _tanggal,
+        namaToko: namaFilter,
+        bolehInput: _filterStore != null && (me.isTl || me.isPic),
       ),
       KalenderPenjualan(
         key: const ValueKey('kal-atasan'),

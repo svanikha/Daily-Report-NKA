@@ -8,6 +8,7 @@ import '../../data/nka.dart';
 import '../../services/session.dart';
 import '../../theme.dart';
 import '../../utils.dart';
+import '../../widgets/reno17.dart';
 import '../../widgets/widgets.dart';
 
 /// Gambar "Daily Report NKA" satu toko untuk dikirim ke grup WhatsApp.
@@ -43,6 +44,11 @@ class _LaporanScreenState extends State<LaporanScreen> {
         // Activity sosmed & cek limit (tahap1f.sql). Jika belum dijalankan, bagian Activity dikosongkan.
         await muatJenisActivity();
         _r['activity'] = await Session.db.rpc('rekap_activity', params: {'p_store': widget.toko.storeId, 'p_tanggal': widget.toko.tgl});
+      } catch (_) {}
+      try {
+        // PO Reno 17 Series (tahap2p.sql)
+        _r['reno17'] = asMap(await Session.db
+            .rpc('ringkasan_reno17', params: {'p_store': widget.toko.storeId, 'p_tanggal': widget.toko.tgl}));
       } catch (_) {}
       try {
         // Tabel MS Allbrand: daftar brand aktif (urutan) + todate per brand & OPPO (tgl 1 s.d. tanggal laporan)
@@ -225,6 +231,8 @@ class LaporanCard extends StatelessWidget {
             ),
           _line('Value IoT bulan ini', rupiah(toNum(bulan['iot_value'])), small: true),
         ]),
+        // PO RENO 17 SERIES
+        if (r['reno17'] != null) _reno17(asMap(r['reno17'])),
         // MS ALLBRAND
         _section('MS ALLBRAND', [
           if (r['kompetitor_terisi'] != true)
@@ -306,6 +314,24 @@ class LaporanCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         child: Text(t, style: TextStyle(color: c, fontWeight: FontWeight.bold, fontSize: 12)),
       );
+
+  Widget _reno17(Map<String, dynamic> x) {
+    final poB = toNum(x['po_bulan']);
+    final soB = toNum(x['so_bulan']);
+    String pct(num a, num b) => b > 0 ? ' (${(a / b * 100).toStringAsFixed(0)}%)' : '';
+    return _section('PO RENO 17 SERIES', [
+      _line('PO hari ini', '${angka(toNum(x['po_hari']))} unit'),
+      _line('PO bulan ini', '${angka(poB)} unit · total ${angka(toNum(x['po_total']))}'),
+      _line('Sell out bulan ini', '${angka(soB)} unit${pct(soB, poB)}'),
+      for (final v in asList(x['per_varian']))
+        if (toNum(v['po_bulan']) > 0 || toNum(v['so_bulan']) > 0) ...[
+          _line(reno17Pendek('${v['varian']}'), 'PO ${angka(toNum(v['po_bulan']))} · SO ${angka(toNum(v['so_bulan']))}',
+              small: true),
+          for (final w in asList(v['warna']))
+            if (toNum(w['po_bulan']) > 0) _line('   ${w['warna']}', '${angka(toNum(w['po_bulan']))}', small: true),
+        ],
+    ]);
+  }
 
   Widget _section(String title, List<Widget> children) => Container(
         padding: const EdgeInsets.fromLTRB(16, 10, 16, 10),
