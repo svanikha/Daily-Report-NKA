@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../services/session.dart';
 import '../../utils.dart';
@@ -119,7 +120,7 @@ class _StorageScreenState extends State<StorageScreen> {
                 value: (p / 100).clamp(0.0, 1.0).toDouble(),
                 minHeight: 10,
                 color: c,
-                backgroundColor: Colors.grey.shade200,
+                backgroundColor: abu200,
               ),
             ),
             const SizedBox(height: 6),

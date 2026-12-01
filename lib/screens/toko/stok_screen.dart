@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../data/nka.dart';
+import '../../theme.dart';
 import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/kontribusi_tipe.dart';
@@ -274,7 +275,7 @@ class _StokScreenState extends State<StokScreen> {
         final fokus = p['fokus'] != null;
         final varian = namaVarian('${p['nama']}');
         rows.add(TableRow(
-          decoration: BoxDecoration(color: i.isOdd ? const Color(0xFFF6F8F7) : null),
+          decoration: BoxDecoration(color: i.isOdd ? abu100 : null),
           children: [
             _cell(j == 0 ? e.key : '', const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
             _cell(

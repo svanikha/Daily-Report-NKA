@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../data/nka.dart';
 import '../../services/session.dart';
@@ -204,7 +205,7 @@ class _PenjualanBulanScreenState extends State<PenjualanBulanScreen> {
           child: Row(children: [
             Expanded(child: Text(hariTgl(d), style: const TextStyle(fontWeight: FontWeight.bold))),
             Text('HP ${angka(hp)} · IoT ${angka(iot)} · ${rupiah(value)}',
-                style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+                style: TextStyle(fontSize: 12, color: abu700)),
             const Icon(Icons.chevron_right, size: 18, color: Colors.grey),
           ]),
         ),

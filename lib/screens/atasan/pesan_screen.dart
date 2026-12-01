@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
@@ -376,14 +377,14 @@ class _PesanChatScreenState extends State<PesanChatScreen> {
                               margin: const EdgeInsets.symmetric(vertical: 3),
                               padding: const EdgeInsets.fromLTRB(12, 8, 12, 6),
                               decoration: BoxDecoration(
-                                color: saya ? c.withValues(alpha: 0.14) : Colors.grey.shade200,
+                                color: saya ? c.withValues(alpha: 0.14) : abu200,
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                                 SelectableText('${r['isi']}', style: const TextStyle(fontSize: 14.5)),
                                 const SizedBox(height: 2),
                                 Row(mainAxisSize: MainAxisSize.min, children: [
-                                  Text(jamMenit(w), style: TextStyle(fontSize: 10.5, color: Colors.grey.shade700)),
+                                  Text(jamMenit(w), style: TextStyle(fontSize: 10.5, color: abu700)),
                                   if (saya) ...[
                                     const SizedBox(width: 4),
                                     Icon(r['dibaca_pada'] != null ? Icons.done_all : Icons.done,

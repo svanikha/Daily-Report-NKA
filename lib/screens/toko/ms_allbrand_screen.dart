@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -472,7 +473,7 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
         decoration: BoxDecoration(
           color: pilih ? c : (isi ? c.withValues(alpha: 0.12) : null),
           borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: pilih || isi ? c : Colors.grey.shade300),
+          border: Border.all(color: pilih || isi ? c : abu300),
         ),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('${d.day}', style: TextStyle(fontWeight: FontWeight.bold, color: pilih ? Colors.white : null)),
@@ -503,7 +504,7 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
     final st = TextStyle(
       fontWeight: header || tebal ? FontWeight.bold : FontWeight.w600,
       fontSize: header ? 13 : (kecil ? 13 : 16),
-      color: header ? Colors.grey.shade700 : null,
+      color: header ? abu700 : null,
     );
     return TableRow(children: [
       Padding(
@@ -530,7 +531,7 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
             Expanded(child: Text(nama, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15))),
             Text('$labelHari $unitHari', style: TextStyle(fontWeight: FontWeight.bold, color: unitHari > 0 ? c : Colors.grey)),
             const SizedBox(width: 10),
-            Text('Todate $todate', style: TextStyle(fontWeight: FontWeight.w600, color: Colors.grey.shade700)),
+            Text('Todate $todate', style: TextStyle(fontWeight: FontWeight.w600, color: abu700)),
           ]),
           for (final s in _seg(id))
             Row(children: [
@@ -547,7 +548,7 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
                   width: 44,
                   padding: const EdgeInsets.symmetric(vertical: 6),
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(6)),
+                  decoration: BoxDecoration(color: abu100, borderRadius: BorderRadius.circular(6)),
                   child: Text('${hari[id]?[s] ?? 0}', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
                 ),
               ),
@@ -559,7 +560,7 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
               SizedBox(
                 width: 44,
                 child: Text('${_todateBrandSeg(id, s)}',
-                    textAlign: TextAlign.right, style: TextStyle(color: Colors.grey.shade700, fontWeight: FontWeight.w600)),
+                    textAlign: TextAlign.right, style: TextStyle(color: abu700, fontWeight: FontWeight.w600)),
               ),
             ]),
         ]),

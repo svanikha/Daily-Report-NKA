@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../theme.dart';
 
 import 'package:flutter/material.dart';
 
@@ -151,7 +152,7 @@ class _IstirahatCardState extends State<IstirahatCard> {
       final sisa = batas.difference(wibNow()).inMinutes;
       final lewat = sisa < 0;
       return Card(
-        color: lewat ? Colors.red.shade50 : Colors.amber.shade50,
+        color: (lewat ? Colors.red : Colors.amber).withValues(alpha: modeGelap ? 0.18 : 0.10),
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -166,7 +167,7 @@ class _IstirahatCardState extends State<IstirahatCard> {
             Text('Mulai ${jamMenit(mulai)} · batas kembali ${jamMenit(batas)}'),
             Text(
               lewat ? 'TERLAMBAT ${-sisa} menit' : 'Sisa $sisa menit',
-              style: TextStyle(fontWeight: FontWeight.bold, color: lewat ? Colors.red.shade700 : Colors.black87),
+              style: TextStyle(fontWeight: FontWeight.bold, color: lewat ? Colors.red.shade700 : teks87),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(

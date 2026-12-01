@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../utils.dart';
 
@@ -58,7 +59,7 @@ class KewajibanCard extends StatelessWidget {
             value: target > 0 ? (capai / target).clamp(0.0, 1.0).toDouble() : 0,
             minHeight: 5,
             color: c,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: abu200,
           ),
         ),
       ]),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import '../theme.dart';
 
 import '../data/nka.dart';
 import '../services/session.dart';
@@ -243,7 +244,7 @@ class _PengingatPcCardState extends State<PengingatPcCard> {
             Container(
               margin: const EdgeInsets.only(top: 6),
               padding: const EdgeInsets.fromLTRB(10, 8, 6, 6),
-              decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
+              decoration: BoxDecoration(color: Theme.of(context).colorScheme.surface, borderRadius: BorderRadius.circular(10)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('${r['pesan']}', style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
@@ -335,7 +336,7 @@ class _RiwayatPengingatState extends State<RiwayatPengingat> {
       ic = Icons.phonelink_off;
     } else {
       status = 'Terkirim';
-      c = Colors.grey.shade600;
+      c = abu600;
       ic = Icons.done;
     }
     return Padding(
@@ -347,7 +348,7 @@ class _RiwayatPengingatState extends State<RiwayatPengingat> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text('${r['pesan']}', style: const TextStyle(fontSize: 12.5), maxLines: 2, overflow: TextOverflow.ellipsis),
             Text('${asMap(r['profiles'])['nama'] ?? ''} · ${waktuSingkat(parseWib('${r['created_at']}'))}',
-                style: TextStyle(fontSize: 11, color: Colors.grey.shade600)),
+                style: TextStyle(fontSize: 11, color: abu600)),
             if (r['respon'] != null && r['respon'] != 'Siap')
               Container(
                 margin: const EdgeInsets.only(top: 3),

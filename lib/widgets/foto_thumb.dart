@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/foto_cache.dart';
 import 'photo_widgets.dart';
@@ -20,7 +21,7 @@ class FotoThumb extends StatelessWidget {
         child: Container(
           width: s,
           height: s,
-          color: Colors.grey.shade200,
+          color: abu200,
           alignment: Alignment.center,
           child: FutureBuilder<ImageProvider>(
             future: FotoCache.gambar(path),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../services/session.dart';
 import '../../utils.dart';
@@ -187,7 +188,7 @@ class _OffdayScreenState extends State<OffdayScreen> {
 
   Widget _cell(String pcId, DateTime d) {
     final s = _status['$pcId|${ymd(d)}'];
-    final color = s == 'offday' ? Colors.teal : (s == 'izin' ? Colors.orange.shade700 : Colors.grey.shade200);
+    final color = s == 'offday' ? Colors.teal : (s == 'izin' ? Colors.orange.shade700 : abu200);
     return InkWell(
       onTap: () => _cycle(pcId, d),
       child: Container(

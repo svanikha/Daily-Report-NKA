@@ -3,6 +3,7 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
 
 import '../screens/izin_notif_screen.dart';
 import '../screens/login_screen.dart';
+import '../theme.dart';
 import '../widgets/avatar.dart';
 import '../widgets/widgets.dart';
 import 'notif_service.dart';
@@ -76,6 +77,7 @@ class AkunMenuButton extends StatelessWidget {
           onSelected: (v) {
             if (v == 'foto') gantiFotoProfil(context);
             if (v == 'pw') changePasswordDialog(context);
+            if (v == 'tema') pilihTemaDialog(context);
             if (v == 'notif') Navigator.of(context).push(MaterialPageRoute(builder: (_) => const IzinNotifScreen()));
             if (v == 'out') logout(context);
           },
@@ -95,6 +97,9 @@ class AkunMenuButton extends StatelessWidget {
             const PopupMenuItem(value: 'foto', child: ListTile(leading: Icon(Icons.face), title: Text('Foto profil'))),
             const PopupMenuItem(
                 value: 'notif', child: ListTile(leading: Icon(Icons.notifications_active), title: Text('Akses notifikasi'))),
+            PopupMenuItem(
+                value: 'tema',
+                child: ListTile(leading: Icon(temaAktif.value.icon), title: Text('Tema: ${temaAktif.value.label}'))),
             const PopupMenuItem(value: 'pw', child: ListTile(leading: Icon(Icons.key), title: Text('Ganti password'))),
             const PopupMenuItem(value: 'out', child: ListTile(leading: Icon(Icons.logout), title: Text('Keluar'))),
           ],

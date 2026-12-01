@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../theme.dart';
 
 String errMsg(Object e) {
   if (e is PostgrestException) {
@@ -56,7 +57,7 @@ Color statusColor(String? s) {
     case 'Closing':
       return Colors.green.shade700;
     default:
-      return Colors.grey.shade700;
+      return abu700;
   }
 }
 
@@ -173,7 +174,7 @@ class ProgressTile extends StatelessWidget {
             value: hasTarget ? (p / 100).clamp(0.0, 1.0) : 0,
             minHeight: 6,
             color: hasTarget ? pctColor(p) : Colors.grey,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: abu200,
           ),
         ),
         const SizedBox(height: 2),
@@ -215,7 +216,7 @@ class EmptyState extends StatelessWidget {
       child: Column(children: [
         Icon(icon, size: 40, color: Colors.grey.shade400),
         const SizedBox(height: 8),
-        Text(text, textAlign: TextAlign.center, style: TextStyle(color: Colors.grey.shade600)),
+        Text(text, textAlign: TextAlign.center, style: TextStyle(color: abu600)),
       ]),
     );
   }

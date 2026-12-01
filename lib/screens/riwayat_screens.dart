@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../data/nka.dart';
 import '../services/session.dart';
@@ -593,7 +594,7 @@ class _GaleriFotoScreenState extends State<GaleriFotoScreen> {
                   ),
                   if (_store == null)
                     Text('${asMap(fotos[i]['stores'])['nama'] ?? ''}',
-                        style: TextStyle(fontSize: 10, color: Colors.grey.shade700), overflow: TextOverflow.ellipsis),
+                        style: TextStyle(fontSize: 10, color: abu700), overflow: TextOverflow.ellipsis),
                 ]),
               ),
           ]);

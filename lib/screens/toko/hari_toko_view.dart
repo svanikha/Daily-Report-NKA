@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../data/nka.dart';
 import '../riwayat_fokus_screen.dart';
@@ -271,7 +272,7 @@ class HariTokoViewState extends State<HariTokoView> {
     bool warn = false,
     required VoidCallback onTap,
   }) {
-    final c = !ok ? Colors.grey.shade600 : (warn ? Colors.orange.shade800 : Colors.green.shade700);
+    final c = !ok ? abu600 : (warn ? Colors.orange.shade800 : Colors.green.shade700);
     return Card(
       margin: const EdgeInsets.only(bottom: 6),
       child: ListTile(

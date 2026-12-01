@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/session.dart';
 import '../utils.dart';
@@ -101,7 +102,7 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(children: [
-                Icon(x['tipe'] == 'HP' ? Icons.smartphone : Icons.watch, size: 18, color: Colors.grey.shade700),
+                Icon(x['tipe'] == 'HP' ? Icons.smartphone : Icons.watch, size: 18, color: abu700),
                 const SizedBox(width: 8),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -120,7 +121,7 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 4),
                 child: Row(children: [
-                  Icon(Icons.credit_card, size: 18, color: Colors.grey.shade700),
+                  Icon(Icons.credit_card, size: 18, color: abu700),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

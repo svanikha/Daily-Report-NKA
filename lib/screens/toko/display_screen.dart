@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../data/nka.dart';
 import '../../services/photo_service.dart';
@@ -250,7 +251,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
     final lama = _fotoLama[id] ?? const <Map<String, dynamic>>[];
     final baru = _fotoBaru[id] ?? const <PickedPhoto>[];
     final sudah = lama.isNotEmpty;
-    final c = sudah ? Colors.green.shade700 : (baru.isNotEmpty ? Colors.blue.shade700 : Colors.grey.shade600);
+    final c = sudah ? Colors.green.shade700 : (baru.isNotEmpty ? Colors.blue.shade700 : abu600);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(

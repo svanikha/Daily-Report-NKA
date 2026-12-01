@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../data/nka.dart';
 import '../screens/riwayat_fokus_screen.dart';
@@ -29,7 +30,7 @@ class TimegoneBar extends StatelessWidget {
           const SizedBox(height: 6),
           ClipRRect(
             borderRadius: BorderRadius.circular(3),
-            child: LinearProgressIndicator(value: hk.timegone / 100, minHeight: 6, color: c, backgroundColor: Colors.grey.shade200),
+            child: LinearProgressIndicator(value: hk.timegone / 100, minHeight: 6, color: c, backgroundColor: abu200),
           ),
           if (tampilSisa) ...[
             const SizedBox(height: 6),
@@ -151,7 +152,7 @@ class SellOutCard extends StatelessWidget {
             ],
           ]),
           const SizedBox(height: 2),
-          Text(sub, style: TextStyle(fontSize: 12, color: Colors.grey.shade700)),
+          Text(sub, style: TextStyle(fontSize: 12, color: abu700)),
           ...rows,
         ]),
       ),
@@ -181,7 +182,7 @@ class _Metrik extends StatelessWidget {
     Color warnaBawah;
     if (!adaTarget) {
       bawah = 'Target belum diatur';
-      warnaBawah = Colors.grey.shade600;
+      warnaBawah = abu600;
     } else if (capai >= target) {
       bawah = 'Target tercapai ✓';
       warnaBawah = Colors.green.shade700;
@@ -214,7 +215,7 @@ class _Metrik extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
           Expanded(
-            child: Text(label, style: TextStyle(fontSize: 12, color: Colors.grey.shade800, fontWeight: FontWeight.w600)),
+            child: Text(label, style: TextStyle(fontSize: 12, color: abu800, fontWeight: FontWeight.w600)),
           ),
           if (adaTarget)
             Container(
@@ -231,7 +232,7 @@ class _Metrik extends StatelessWidget {
           child: Text(fmt(capai), style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold, color: c)),
         ),
         Text(adaTarget ? 'dari ${fmt(target)}' : 'bulan ini',
-            style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
+            style: TextStyle(fontSize: 11, color: abu700)),
         const SizedBox(height: 6),
         ClipRRect(
           borderRadius: BorderRadius.circular(3),
@@ -239,7 +240,7 @@ class _Metrik extends StatelessWidget {
             value: adaTarget ? (p / 100).clamp(0.0, 1.0).toDouble() : 0,
             minHeight: 5,
             color: c,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: abu200,
           ),
         ),
         const SizedBox(height: 5),
@@ -254,7 +255,7 @@ class _Metrik extends StatelessWidget {
           ),
         Text(bawah, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: warnaBawah)),
         if (hariIni > 0)
-          Text('+${fmt(hariIni)} hari ini', style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
+          Text('+${fmt(hariIni)} hari ini', style: TextStyle(fontSize: 11, color: abu700)),
         if (onTap != null)
           Text('Ketuk untuk riwayat ›', style: TextStyle(fontSize: 10.5, color: c, fontWeight: FontWeight.w600)),
       ]),

@@ -2,6 +2,7 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
+import '../theme.dart';
 
 import '../services/session.dart';
 import 'widgets.dart';
@@ -22,7 +23,7 @@ class AvatarProfil extends StatelessWidget {
     }
     return CircleAvatar(
       radius: radius,
-      backgroundColor: Colors.grey.shade300,
+      backgroundColor: abu300,
       backgroundImage: CachedNetworkImageProvider(u),
       onBackgroundImageError: (_, __) {},
     );

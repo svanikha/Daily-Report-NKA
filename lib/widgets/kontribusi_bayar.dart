@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/session.dart';
 import '../utils.dart';
@@ -143,7 +144,7 @@ class _KontribusiBayarState extends State<KontribusiBayar> {
         ClipRRect(
           borderRadius: BorderRadius.circular(3),
           child: LinearProgressIndicator(value: (p / 100).clamp(0.0, 1.0).toDouble(), minHeight: 8, color: c,
-              backgroundColor: Colors.grey.shade200),
+              backgroundColor: abu200),
         ),
       ]),
     );
@@ -163,7 +164,7 @@ class _KontribusiBayarState extends State<KontribusiBayar> {
           child: Text(
             pk == null ? '${p.toStringAsFixed(0)}%' : '${pk.toStringAsFixed(0)}% kredit',
             textAlign: TextAlign.right,
-            style: TextStyle(fontSize: 12, color: Colors.grey.shade700),
+            style: TextStyle(fontSize: 12, color: abu700),
           ),
         ),
       ]),

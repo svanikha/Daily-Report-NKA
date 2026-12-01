@@ -15,6 +15,7 @@ import 'theme.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID');
+  await muatTema();
   await Supabase.initialize(url: AppConfig.supabaseUrl, anonKey: AppConfig.supabaseAnonKey);
   if (!kIsWeb) await NotifService.init();
   // Versi web hanya untuk dashboard admin: tanpa notifikasi HP dan push Firebase.
@@ -31,11 +32,18 @@ class DailyReportApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    return ValueListenableBuilder<TemaApp>(
+      valueListenable: temaAktif,
+      builder: (context, tema, _) => _app(tema),
+    );
+  }
+
+  Widget _app(TemaApp tema) {
     return MaterialApp(
       title: 'Daily Report NKA',
       navigatorKey: UpdateService.navigatorKey,
       debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
+      theme: buildTheme(tema),
       locale: const Locale('id', 'ID'),
       supportedLocales: const [Locale('id', 'ID'), Locale('en', 'US')],
       localizationsDelegates: const [
@@ -47,7 +55,7 @@ class DailyReportApp extends StatelessWidget {
       // Di laptop, isi aplikasi dibatasi lebarnya agar tetap enak dibaca.
       builder: (context, child) => kIsWeb
           ? ColoredBox(
-              color: const Color(0xFFE3E9E6),
+              color: latarLuar,
               child: Center(
                 child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1280), child: child),
               ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/session.dart';
 import '../utils.dart';
@@ -90,7 +91,7 @@ class _KontribusiKategoriState extends State<KontribusiKategori> {
           if (total <= 0)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text('Belum ada penjualan ${_iot ? 'IoT' : 'HP'} bulan ini', style: TextStyle(color: Colors.grey.shade600)),
+              child: Text('Belum ada penjualan ${_iot ? 'IoT' : 'HP'} bulan ini', style: TextStyle(color: abu600)),
             )
           else ...[
             Text('Total ${angka(total)} unit', style: Theme.of(context).textTheme.bodySmall),
@@ -122,7 +123,7 @@ class _KontribusiKategoriState extends State<KontribusiKategori> {
                       Text(k, style: const TextStyle(fontWeight: FontWeight.w600)),
                       Text(
                         '${rupiah(value(k))}${hari(k) > 0 ? ' · +${angka(hari(k))} hari ini' : ''}',
-                        style: TextStyle(fontSize: 11, color: Colors.grey.shade700),
+                        style: TextStyle(fontSize: 11, color: abu700),
                       ),
                     ]),
                   ),

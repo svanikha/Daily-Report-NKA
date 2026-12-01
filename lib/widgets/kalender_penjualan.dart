@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/session.dart';
 import '../utils.dart';
@@ -166,7 +167,7 @@ class _KalenderPenjualanState extends State<KalenderPenjualan> {
     final kuat = maxUnit > 0 ? (unit / maxUnit).clamp(0.0, 1.0).toDouble() : 0.0;
     final Color bg;
     if (future) {
-      bg = Colors.grey.shade100;
+      bg = abu100;
     } else if (off) {
       bg = Colors.teal.shade100;
     } else if (nosell) {
@@ -174,9 +175,9 @@ class _KalenderPenjualanState extends State<KalenderPenjualan> {
     } else if (unit > 0) {
       bg = primary.withValues(alpha: 0.12 + 0.55 * kuat);
     } else {
-      bg = Colors.grey.shade200;
+      bg = abu200;
     }
-    final fg = !off && !nosell && kuat > 0.6 ? Colors.white : Colors.black87;
+    final fg = !off && !nosell && kuat > 0.6 ? Colors.white : teks87;
     return InkWell(
       onTap: future || widget.onSelect == null ? null : () => widget.onSelect!(d),
       borderRadius: BorderRadius.circular(6),
@@ -184,7 +185,7 @@ class _KalenderPenjualanState extends State<KalenderPenjualan> {
         decoration: BoxDecoration(
           color: bg,
           borderRadius: BorderRadius.circular(6),
-          border: sel ? Border.all(color: Colors.black87, width: 2) : null,
+          border: sel ? Border.all(color: teks87, width: 2) : null,
         ),
         padding: const EdgeInsets.all(2),
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [

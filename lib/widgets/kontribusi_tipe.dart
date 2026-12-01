@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../theme.dart';
 
 import '../services/session.dart';
 import '../utils.dart';
@@ -114,7 +115,7 @@ class _KontribusiTipeState extends State<KontribusiTipe> {
           if (list.isEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
-              child: Text('Belum ada penjualan ${_iot ? 'IoT' : 'HP'} bulan ini', style: TextStyle(color: Colors.grey.shade600)),
+              child: Text('Belum ada penjualan ${_iot ? 'IoT' : 'HP'} bulan ini', style: TextStyle(color: abu600)),
             )
           else ...[
             Text('Total ${angka(total)} unit · ${rupiah(totalValue)}', style: Theme.of(context).textTheme.bodySmall),
@@ -195,7 +196,7 @@ class _KontribusiTipeState extends State<KontribusiTipe> {
             Padding(
               padding: const EdgeInsets.only(bottom: 2),
               child: Row(children: [
-                Expanded(child: Text(rupiah(value), style: TextStyle(fontSize: 11, color: Colors.grey.shade700))),
+                Expanded(child: Text(rupiah(value), style: TextStyle(fontSize: 11, color: abu700))),
               ]),
             ),
             for (final e in tipeUrut) _tipeRow(e.key, e.value, total, c),
@@ -234,13 +235,13 @@ class _KontribusiTipeState extends State<KontribusiTipe> {
             value: total > 0 ? (unit / total).toDouble() : 0,
             minHeight: 4,
             color: c,
-            backgroundColor: Colors.grey.shade200,
+            backgroundColor: abu200,
           ),
         ),
         if (varian.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 2),
-            child: Text(varian, style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
+            child: Text(varian, style: TextStyle(fontSize: 11, color: abu700)),
           ),
       ]),
     );

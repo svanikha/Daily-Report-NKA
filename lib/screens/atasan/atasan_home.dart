@@ -1,4 +1,5 @@
 import 'dart:async';
+import '../../theme.dart';
 
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
@@ -378,7 +379,7 @@ class _AtasanHomeState extends State<AtasanHome> {
     } else if (lewatBatas) {
       laporanPill = Pill('Tidak lapor', color: Colors.red.shade700);
     } else {
-      laporanPill = Pill('Belum lapor', color: Colors.grey.shade700);
+      laporanPill = Pill('Belum lapor', color: abu700);
     }
 
     return Card(
@@ -473,15 +474,15 @@ class _AtasanHomeState extends State<AtasanHome> {
     return Padding(
       padding: const EdgeInsets.only(top: 6),
       child: Row(children: [
-        Icon(Icons.trending_up, size: 14, color: Colors.grey.shade700),
+        Icon(Icons.trending_up, size: 14, color: abu700),
         const SizedBox(width: 4),
-        Expanded(child: Text(teks, style: TextStyle(fontSize: 11.5, color: Colors.grey.shade800))),
+        Expanded(child: Text(teks, style: TextStyle(fontSize: 11.5, color: abu800))),
       ]),
     );
   }
 
   Widget _chip(String text, bool ok, {bool warn = false}) =>
-      Pill(text, color: !ok ? Colors.grey.shade600 : (warn ? Colors.orange.shade800 : Colors.green.shade700));
+      Pill(text, color: !ok ? abu600 : (warn ? Colors.orange.shade800 : Colors.green.shade700));
 
   Widget _istirahatChip(Map<String, dynamic> b) {
     final mulai = parseWib('${b['mulai']}');

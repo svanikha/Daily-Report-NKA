@@ -34,6 +34,7 @@ dependencies:
   excel: ^4.0.6
   # Foto disimpan di memori HP agar tidak diunduh ulang (hemat cached egress Supabase)
   cached_network_image: ^3.4.1
+  shared_preferences: ^2.3.2
   flutter_cache_manager: ^3.4.1
 
 flutter:

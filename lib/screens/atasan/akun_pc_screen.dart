@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../theme.dart';
 
 import '../../services/presence_service.dart';
 import '../../services/session.dart';
@@ -169,7 +170,7 @@ class _AkunPcScreenState extends State<AkunPcScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Text(s['punya_pc'] == false ? 'Toko non PC (diinput TL)' : 'Belum ada PC',
-              style: TextStyle(color: Colors.grey.shade700)),
+              style: TextStyle(color: abu700)),
         ),
       for (final p in pcs)
         Card(
