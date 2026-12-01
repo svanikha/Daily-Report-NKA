@@ -38,6 +38,7 @@ input Rajawali / PC offday, jadwal offday, produk & harga, target bulanan.
 23. `supabase/tahap2l.sql` → hapus otomatis foto bukti > 30 hari / storage ≥ 80% dan APK lama (setiap 02.00 WIB). Setelah itu deploy ulang edge function **kirim-notif**.
 24. `supabase/tahap2m.sql` → jenis activity bisa ditambah atasan + kewajiban activity harian per area.
 25. `supabase/tahap2n.sql` → foto PC hanya disimpan 4 hari (pembersihan 02.00 WIB). Setelah itu deploy ulang edge function **kirim-notif**.
+26. `supabase/tahap2o.sql` → KPI sesuai tabel (50% UMR bila value < 70 jt, IoT ≥ 2 jt masuk unit/value, IoT × persen tier), insentif Avanto, estimasi pencapaian per toko.
 
 ## Peran
 

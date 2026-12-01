@@ -112,6 +112,7 @@ class EstimasiGajiScreen extends StatelessWidget {
     final unit = toNum(r['unit_hp']);
     final persen = toNum(r['persen_insentif']);
     final gpu = r['gaji_persen_umr'];
+    final v2 = toNum(r['versi']) >= 2;
     final c = Theme.of(context).colorScheme.primary;
 
     // Tier dengan syarat value lebih tinggi yang belum tercapai: tampilkan kekurangannya
@@ -119,7 +120,7 @@ class EstimasiGajiScreen extends StatelessWidget {
     for (final t in tiers) {
       final vmin = t['value_min'];
       if (vmin != null && toNum(vmin) > value) {
-        naik.add(_baris('${t['nama']} (insentif ${toNum(t['persen'])}%)', 'kurang ${rupiah(toNum(vmin) - value)} value HP'));
+        naik.add(_baris('${t['nama']} (insentif ${toNum(t['persen'])}%)', 'kurang ${rupiah(toNum(vmin) - value)} value'));
       }
     }
 
@@ -140,7 +141,7 @@ class EstimasiGajiScreen extends StatelessWidget {
               const Text('Estimasi diterima'),
               Text(rupiah(toNum(r['total'])), style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: c)),
               const SizedBox(height: 4),
-              Pill('${r['tier'] ?? '-'} · insentif HP ${persen.toStringAsFixed(0)}%', color: c),
+              Pill('${r['tier'] ?? '-'} · insentif ${persen.toStringAsFixed(0)}%', color: c),
               const SizedBox(height: 6),
               Text('Dihitung dari pencapaian s.d. ${hariTgl(tanggal)}. Angka akhir mengikuti perhitungan resmi.',
                   textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
@@ -152,8 +153,15 @@ class EstimasiGajiScreen extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(12),
             child: Column(children: [
-              _baris('Unit HP', '${angka(unit)} unit'),
-              _baris('Value HP', rupiah(value)),
+              if (v2) ...[
+                _baris('Unit all type', '${angka(unit)} unit', tebal: true),
+                _baris('   HP', '${angka(toNum(r['unit_hp_saja']))} unit'),
+                _baris('   IoT ≥ Rp2 jt', '${angka(toNum(r['unit_iot_2jt']))} unit'),
+                _baris('Value all type (HP + IoT ≥ 2 jt)', rupiah(value), tebal: true),
+              ] else ...[
+                _baris('Unit HP', '${angka(unit)} unit'),
+                _baris('Value HP', rupiah(value)),
+              ],
               _baris('A7 Pro + Reno 16', '${angka(toNum(r['unit_fokus']))} unit'),
               _baris('A7 Pro + Reno Series', '${angka(toNum(r['unit_a7_reno']))} unit'),
               _baris('IoT', '${angka(toNum(r['unit_iot']))} unit'),
@@ -169,16 +177,23 @@ class EstimasiGajiScreen extends StatelessWidget {
               if (gpu != null)
                 _baris('Gaji pokok (UMR x ${toNum(gpu).toStringAsFixed(0)}%)', rupiah(toNum(r['gaji_pokok'])), tebal: true)
               else ...[
-                _baris('Potongan (${angka(unit)} unit HP)', '-${rupiah(toNum(r['potongan']))}', merah: toNum(r['potongan']) > 0),
+                _baris('Potongan (${angka(unit)} unit${v2 ? '' : ' HP'})', '-${rupiah(toNum(r['potongan']))}', merah: toNum(r['potongan']) > 0),
                 _baris('Gaji pokok', rupiah(toNum(r['gaji_pokok'])), tebal: true),
               ],
               const Divider(),
               _baris('Insentif HP penuh', rupiah(toNum(r['insentif_hp_penuh']))),
               _baris('Insentif HP x ${persen.toStringAsFixed(0)}% (${r['tier'] ?? '-'})', rupiah(toNum(r['insentif_hp'])), tebal: true),
-              _baris('Insentif IoT (100%)', rupiah(toNum(r['insentif_iot'])), tebal: true),
+              if (v2) ...[
+                _baris('Insentif IoT penuh', rupiah(toNum(r['insentif_iot_penuh']))),
+                _baris('Insentif IoT x ${persen.toStringAsFixed(0)}% (${r['tier'] ?? '-'})', rupiah(toNum(r['insentif_iot'])),
+                    tebal: true),
+              ] else
+                _baris('Insentif IoT (100%)', rupiah(toNum(r['insentif_iot'])), tebal: true),
               const Divider(),
               if (bonus.isEmpty) _baris('Bonus', 'Belum ada yang tercapai'),
-              for (final b in bonus) _baris('Bonus: ${b['nama']}', '+${rupiah(toNum(b['jumlah']))}', hijau: true),
+              for (final b in bonus)
+                _baris(b['grup'] == 'avanto' ? '${b['nama']} · 100%' : 'Bonus: ${b['nama']}',
+                    '+${rupiah(toNum(b['jumlah']))}', hijau: true),
               if (denda.isEmpty) _baris('Denda', 'Tidak ada'),
               for (final d in denda)
                 _baris('Denda: ${d['nama']} (capai ${angka(toNum(d['capai']))})', '-${rupiah(toNum(d['jumlah']))}', merah: true),

@@ -58,6 +58,7 @@ class _AtasanHomeState extends State<AtasanHome> {
   Timer? _refresh;
   final Map<String, StatusOnline> _online = {}; // pc_id -> status online
   final Map<String, String?> _fotoPc = {}; // pc_id -> foto profil
+  Map<String, dynamic> _capaian = {}; // store_id -> capaian bulan berjalan (estimasi per PC)
 
   Profile get me => Session.current!;
 
@@ -166,6 +167,9 @@ class _AtasanHomeState extends State<AtasanHome> {
         _online
           ..clear()
           ..addAll({for (final p in pcs) '${p['id']}': StatusOnline.dari(p, parseWib)});
+      } catch (_) {}
+      try {
+        _capaian = asMap(await Session.db.rpc('capaian_bulan_toko', params: {'p_tanggal': ymd(_tanggal)}));
       } catch (_) {}
       try {
         final f = asList(await Session.db.from('profiles').select('id,foto_url').eq('role', 'pc').eq('aktif', true));
@@ -443,9 +447,36 @@ class _AtasanHomeState extends State<AtasanHome> {
               _chip(t['display_terisi'] == true ? 'Display ✓' : 'Display belum', t['display_terisi'] == true),
               if (ist != null) _istirahatChip(ist),
             ]),
+            if (_capaian['${t['store_id']}'] != null) _estimasiPc(asMap(_capaian['${t['store_id']}'])),
           ]),
         ),
       ),
+    );
+  }
+
+  /// Estimasi akhir bulan per PC/toko: capaian ÷ timegone, dengan persen terhadap target.
+  Widget _estimasiPc(Map<String, dynamic> c) {
+    final hk = HariKerja.dari(_tanggal);
+    final tg = asMap(c['target']);
+    final fokusTarget = toNum(tg['fokus_a7pro']) + toNum(tg['fokus_reno16']);
+    String item(String label, num capai, num target, String Function(num) fmt) {
+      final est = estimasiCapaian(capai, hk) ?? 0;
+      return '$label ${fmt(est.round())}${target > 0 ? ' (${(est / target * 100).toStringAsFixed(0)}%)' : ''}';
+    }
+
+    final teks = [
+      item('Est. unit', toNum(c['unit']), toNum(tg['unit']), angka),
+      item('value', toNum(c['value']), toNum(tg['value']), rupiahSingkat),
+      item('IoT', toNum(c['iot']), toNum(tg['iot']), angka),
+      item('Fokus', toNum(c['fokus']), fokusTarget, angka),
+    ].join(' · ');
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Row(children: [
+        Icon(Icons.trending_up, size: 14, color: Colors.grey.shade700),
+        const SizedBox(width: 4),
+        Expanded(child: Text(teks, style: TextStyle(fontSize: 11.5, color: Colors.grey.shade800))),
+      ]),
     );
   }
 

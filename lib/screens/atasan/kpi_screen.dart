@@ -19,8 +19,8 @@ class _F {
 }
 
 const _metrikList = [
-  ('unit_hp', 'Unit HP'),
-  ('value_hp', 'Value HP (Rp)'),
+  ('unit_hp', 'Unit all type (HP + IoT ≥ 2 jt)'),
+  ('value_hp', 'Value all type (Rp)'),
   ('unit_fokus', 'Unit A7 Pro + Reno 16'),
   ('unit_a7_reno', 'Unit A7 Pro + semua Reno Series'),
   ('unit_iot', 'Unit IoT'),
@@ -35,7 +35,13 @@ const _lainLabel = {
   'hp_reno': 'HP lain Reno Series',
   'hp_find': 'HP lain Find Series',
   'iot_lain': 'IoT lain (tidak ada di daftar)',
+  'avanto_lt2': 'Avanto: harga < 2 jt',
+  'avanto_2to5': 'Avanto: harga 2 - < 5 jt',
+  'avanto_ge5': 'Avanto: harga ≥ 5 jt',
 };
+
+/// Nilai bawaan insentif tambahan Avanto bila belum diatur.
+const _avantoBawaan = {'avanto_lt2': 15000, 'avanto_2to5': 20000, 'avanto_ge5': 25000};
 
 /// Kelola KPI & insentif per area per bulan: UMR, tier, potongan gaji, bonus & denda,
 /// insentif per produk HP & IoT. PIC semua area, TL & Trainer areanya sendiri.
@@ -133,7 +139,7 @@ class _KpiScreenState extends State<KpiScreen> {
         ..addAll({for (final p in _produk) toNum(p['id']).toInt(): TextEditingController(text: '${ins[toNum(p['id']).toInt()] ?? 0}')});
       _lain
         ..clear()
-        ..addAll({for (final k in _lainLabel.keys) k: TextEditingController(text: '${lain[k] ?? 0}')});
+        ..addAll({for (final k in _lainLabel.keys) k: TextEditingController(text: '${lain[k] ?? _avantoBawaan[k] ?? 0}')});
     } catch (e) {
       _error = errMsg(e);
     }
@@ -267,7 +273,7 @@ class _KpiScreenState extends State<KpiScreen> {
         ),
       ]),
       SectionHeader('Tier (dicek dari atas)', trailing: IconButton(onPressed: _busy ? null : () => _editTier(), icon: const Icon(Icons.add))),
-      const Text('Tier pertama yang syaratnya terpenuhi dipakai. Value = value HP bulan berjalan.', style: TextStyle(fontSize: 12)),
+      const Text('Tier pertama yang syaratnya terpenuhi dipakai. Value = value all type (HP + IoT ≥ 2 jt) bulan berjalan.', style: TextStyle(fontSize: 12)),
       for (final t in _tier)
         Card(
           margin: const EdgeInsets.only(top: 4),
@@ -278,9 +284,9 @@ class _KpiScreenState extends State<KpiScreen> {
             trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: _busy ? null : () => _hapus('kpi_tier', t, '${t['nama']}')),
           ),
         ),
-      SectionHeader('Potongan gaji pokok (unit HP)',
+      SectionHeader('Potongan gaji pokok (unit all type)',
           trailing: IconButton(onPressed: _busy ? null : () => _editPotongan(), icon: const Icon(Icons.add))),
-      const Text('Gaji pokok = UMR - potongan sesuai unit HP (kecuali tier dengan "gaji % UMR").', style: TextStyle(fontSize: 12)),
+      const Text('Gaji pokok = UMR - potongan sesuai unit all type (kecuali tier dengan "gaji % UMR").', style: TextStyle(fontSize: 12)),
       for (final p in _potongan)
         Card(
           margin: const EdgeInsets.only(top: 4),
@@ -299,7 +305,7 @@ class _KpiScreenState extends State<KpiScreen> {
     if (t['value_min'] != null) s.add('value ≥ ${rupiah(toNum(t['value_min']))}');
     if (t['value_max'] != null) s.add('value < ${rupiah(toNum(t['value_max']))}');
     if (t['unit_min'] != null) s.add('unit ≥ ${t['unit_min']}');
-    s.add('insentif HP ${toNum(t['persen_insentif']).toStringAsFixed(0)}%');
+    s.add('insentif ${toNum(t['persen_insentif']).toStringAsFixed(0)}%');
     if (t['gaji_persen_umr'] != null) s.add('gaji = UMR x ${toNum(t['gaji_persen_umr']).toStringAsFixed(0)}%');
     return s.join(' · ');
   }
@@ -308,11 +314,11 @@ class _KpiScreenState extends State<KpiScreen> {
     final v = await _form(t == null ? 'Tier baru' : 'Ubah ${t['nama']}', const [
       _F('urutan', 'Urutan dicek', _Tipe.angka, wajib: true),
       _F('nama', 'Nama tier', _Tipe.teks, wajib: true),
-      _F('value_min', 'Value HP minimal (Rp)', _Tipe.angka, bantuan: 'Kosongkan jika tanpa batas bawah'),
-      _F('value_max', 'Value HP di bawah (Rp)', _Tipe.angka, bantuan: 'Kosongkan jika tanpa batas atas'),
-      _F('unit_min', 'Unit HP minimal', _Tipe.angka, bantuan: 'Kosongkan jika tidak dicek'),
-      _F('persen_insentif', 'Persen insentif HP (%)', _Tipe.desimal, wajib: true),
-      _F('gaji_persen_umr', 'Gaji pokok = UMR x ... % (opsional)', _Tipe.desimal, bantuan: 'Isi hanya untuk tier seperti Tier 7 (UMR x 50%)'),
+      _F('value_min', 'Value all type minimal (Rp)', _Tipe.angka, bantuan: 'Kosongkan jika tanpa batas bawah'),
+      _F('value_max', 'Value all type di bawah (Rp)', _Tipe.angka, bantuan: 'Kosongkan jika tanpa batas atas'),
+      _F('unit_min', 'Unit all type minimal', _Tipe.angka, bantuan: 'Kosongkan jika tidak dicek'),
+      _F('persen_insentif', 'Persen insentif HP + IoT (%)', _Tipe.desimal, wajib: true),
+      _F('gaji_persen_umr', 'Gaji pokok = UMR x ... % (opsional)', _Tipe.desimal, bantuan: 'Isi 50 untuk semua tier dengan value < 70 jt (gaji 50% UMR)'),
     ], t ?? {'urutan': _tier.length + 1, 'persen_insentif': 100});
     if (v == null) return;
     await _simpan('kpi_tier', t, v, 'Tier tersimpan');
@@ -320,8 +326,8 @@ class _KpiScreenState extends State<KpiScreen> {
 
   Future<void> _editPotongan([Map<String, dynamic>? p]) async {
     final v = await _form(p == null ? 'Potongan baru' : 'Ubah potongan', const [
-      _F('unit_min', 'Unit HP dari', _Tipe.angka, wajib: true),
-      _F('unit_max', 'Unit HP sampai', _Tipe.angka, bantuan: 'Kosongkan jika ke atas'),
+      _F('unit_min', 'Unit dari', _Tipe.angka, wajib: true),
+      _F('unit_max', 'Unit sampai', _Tipe.angka, bantuan: 'Kosongkan jika ke atas'),
       _F('potongan', 'Potongan dari UMR (Rp)', _Tipe.angka, wajib: true, bantuan: '0 = UMR penuh'),
     ], p ?? {'potongan': 0});
     if (v == null) return;
@@ -385,6 +391,7 @@ class _KpiScreenState extends State<KpiScreen> {
   Widget _tabInsentif(String tipe) {
     final list = _produk.where((p) => p['tipe'] == tipe).toList();
     final kodeLain = tipe == 'HP' ? ['hp_lt2', 'hp_2to3', 'hp_gt3', 'hp_reno', 'hp_find'] : ['iot_lain'];
+    final kodeAvanto = tipe == 'HP' ? _avantoBawaan.keys.toList() : <String>[];
     String? grup;
     final rows = <Widget>[];
     for (final p in list) {
@@ -397,18 +404,24 @@ class _KpiScreenState extends State<KpiScreen> {
     return Column(children: [
       Expanded(
         child: ListView(padding: const EdgeInsets.fromLTRB(12, 8, 12, 16), children: [
-          Text('Insentif per unit ${tipe == 'HP' ? 'HP (dikali persen tier)' : 'IoT (dibayar 100%)'}. Ubah angka lalu tekan Simpan.',
+          Text('Insentif per unit ${tipe == 'HP' ? 'HP' : 'IoT'} (dikali persen tier KPI). Ubah angka lalu tekan Simpan.',
               style: const TextStyle(fontSize: 12)),
           ...rows,
           const SectionHeader('Produk lain (tidak ada di daftar)'),
           for (final k in kodeLain) _nilaiRow(_lainLabel[k]!, _lain[k]!),
+          if (kodeAvanto.isNotEmpty) ...[
+            const SectionHeader('Insentif tambahan Avanto'),
+            const Text('Per unit HP maupun IoT yang dibayar dengan Avanto. Dibayar 100%, tidak dikali persen tier.',
+                style: TextStyle(fontSize: 12)),
+            for (final k in kodeAvanto) _nilaiRow(_lainLabel[k]!, _lain[k]!),
+          ],
         ]),
       ),
       SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: FilledButton.icon(
-            onPressed: _busy ? null : () => _simpanInsentif(list, kodeLain),
+            onPressed: _busy ? null : () => _simpanInsentif(list, [...kodeLain, ...kodeAvanto]),
             icon: const Icon(Icons.save),
             label: Text('Simpan insentif ${tipe == 'HP' ? 'HP' : 'IoT'}'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),

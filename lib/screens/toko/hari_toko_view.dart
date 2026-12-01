@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../data/nka.dart';
+import '../riwayat_fokus_screen.dart';
 import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/estimasi_gaji.dart';
@@ -136,6 +137,7 @@ class HariTokoViewState extends State<HariTokoView> {
           hk: hk,
           onTapHp: () => _open(PenjualanBulanScreen(toko: t, tipe: 'HP')),
           onTapIot: () => _open(PenjualanBulanScreen(toko: t, tipe: 'IOT')),
+          onTapFokus: (f) => _open(RiwayatFokusScreen(storeId: t.storeId, tanggal: t.tanggal, fokus: f, judul: t.toko)),
         ),
         if (t.punyaPc)
           InsentifHariCard(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../data/nka.dart';
+import '../screens/riwayat_fokus_screen.dart';
 import '../services/session.dart';
 import '../utils.dart';
 
@@ -53,6 +54,13 @@ String rupiahSingkat(num v) {
   return rupiah(v);
 }
 
+/// Estimasi pencapaian akhir bulan = capaian ÷ timegone (30 unit pada timegone 50% → 60 unit).
+/// Null jika timegone belum ada atau capaian 0.
+double? estimasiCapaian(num capai, HariKerja hk) {
+  if (hk.timegone <= 0 || capai <= 0) return null;
+  return capai / (hk.timegone / 100);
+}
+
 /// Ringkasan sell-out: kotak-kotak capaian (unit HP, value HP, tipe fokus, IoT) dengan
 /// persentase target (hijau jika di atas timegone), tambahan hari ini, dan kebutuhan per hari kerja.
 class SellOutCard extends StatelessWidget {
@@ -67,6 +75,9 @@ class SellOutCard extends StatelessWidget {
   /// Ketuk kotak HP / IoT (misal membuka riwayat penjualan).
   final VoidCallback? onTapHp;
   final VoidCallback? onTapIot;
+
+  /// Ketuk kotak tipe fokus ('A7 Pro' / 'Reno 16'): riwayat penjualan tersaring ke tipe fokus.
+  final void Function(String fokus)? onTapFokus;
   const SellOutCard(
       {super.key,
       required this.hari,
@@ -75,7 +86,8 @@ class SellOutCard extends StatelessWidget {
       required this.hk,
       this.judul,
       this.onTapHp,
-      this.onTapIot});
+      this.onTapIot,
+      this.onTapFokus});
 
   @override
   Widget build(BuildContext context) {
@@ -90,9 +102,9 @@ class SellOutCard extends StatelessWidget {
           _Metrik('Unit HP', toNum(bulan['unit']), toNum(target['unit']), toNum(hari['unit']), unit, hk, onTap: onTapHp),
           _Metrik('Value HP', toNum(bulan['value']), toNum(target['value']), toNum(hari['value']), rupiahSingkat, hk, onTap: onTapHp),
           _Metrik('Fokus A7 Pro', toNum(bulan['fokus_a7pro']), toNum(target['fokus_a7pro']), toNum(hari['fokus_a7pro']),
-              unit, hk),
+              unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('A7 Pro')),
           _Metrik('Fokus Reno 16', toNum(bulan['fokus_reno16']), toNum(target['fokus_reno16']),
-              toNum(hari['fokus_reno16']), unit, hk),
+              toNum(hari['fokus_reno16']), unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('Reno 16')),
         ],
       ),
       _section(
@@ -191,6 +203,7 @@ class _Metrik extends StatelessWidget {
   }
 
   Widget _kotak(Color c, bool adaTarget, double p, String bawah, Color warnaBawah) {
+    final est = estimasiCapaian(capai, hk);
     return Container(
       padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
       decoration: BoxDecoration(
@@ -230,6 +243,15 @@ class _Metrik extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 5),
+        if (est != null)
+          Text(
+            'Est. ${fmt(est.round())}${adaTarget ? ' (${(est / target * 100).toStringAsFixed(0)}%)' : ''}',
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              color: !adaTarget ? Colors.blueGrey.shade700 : (est >= target ? Colors.green.shade700 : Colors.orange.shade800),
+            ),
+          ),
         Text(bawah, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: warnaBawah)),
         if (hariIni > 0)
           Text('+${fmt(hariIni)} hari ini', style: TextStyle(fontSize: 11, color: Colors.grey.shade700)),
@@ -296,6 +318,9 @@ class _RingkasanSellOutState extends State<RingkasanSellOut> {
       target: asMap(r['target']),
       hk: HariKerja.dari(widget.tanggal),
       judul: widget.judul,
+      onTapFokus: (f) => Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => RiwayatFokusScreen(storeId: widget.storeId, tanggal: widget.tanggal, fokus: f, judul: widget.judul),
+      )),
     );
   }
 }
