@@ -39,3 +39,6 @@ dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/latar_reno17.jpg

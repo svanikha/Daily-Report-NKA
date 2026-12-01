@@ -11,7 +11,7 @@ const _renoLatar = Color(0xFFDCE8FC);
 enum TemaApp {
   terang('Terang', Icons.light_mode),
   gelap('Gelap', Icons.dark_mode),
-  reno('Biru Reno 17', Icons.water_drop);
+  reno('Biru Reno 17 (kucing)', Icons.pets);
 
   final String label;
   final IconData icon;
@@ -86,10 +86,19 @@ ThemeData buildTheme([TemaApp tema = TemaApp.terang]) {
       return ThemeData(
         useMaterial3: true,
         colorScheme: scheme,
-        scaffoldBackgroundColor: _renoLatar,
-        cardTheme: const CardThemeData(color: Color(0xFFF7FAFF)),
+        // Latar transparan: gambar kucing Reno 17 dipasang per halaman lewat transisi.
+        scaffoldBackgroundColor: Colors.transparent,
+        pageTransitionsTheme: const PageTransitionsTheme(builders: {
+          TargetPlatform.android: _LatarKucingTransisi(),
+          TargetPlatform.iOS: _LatarKucingTransisi(),
+          TargetPlatform.windows: _LatarKucingTransisi(),
+          TargetPlatform.macOS: _LatarKucingTransisi(),
+          TargetPlatform.linux: _LatarKucingTransisi(),
+          TargetPlatform.fuchsia: _LatarKucingTransisi(),
+        }),
+        cardTheme: const CardThemeData(color: Color(0xF2F7FAFF)),
         appBarTheme: const AppBarTheme(
-          backgroundColor: Color(0xFF5B86DB),
+          backgroundColor: Color(0xE65B86DB),
           foregroundColor: Colors.white,
           centerTitle: false,
         ),
@@ -148,6 +157,40 @@ Future<void> pilihTemaDialog(BuildContext context) async {
     final root = WidgetsBinding.instance.rootElement;
     if (root != null) ulang(root);
   });
+}
+
+/// Latar bergambar kucing Reno 17: siluet kucing pita biru besar dan
+/// barisan kucing putih kecil. Dipasang di setiap halaman agar halaman
+/// tetap tidak tembus pandang saat berpindah layar.
+class LatarKucingReno extends StatelessWidget {
+  final Widget child;
+  const LatarKucingReno({super.key, required this.child});
+
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(
+        color: _renoLatar,
+        image: DecorationImage(
+          image: AssetImage('assets/latar_reno17.jpg'),
+          fit: BoxFit.cover,
+          alignment: Alignment.bottomRight,
+        ),
+      ),
+      child: child,
+    );
+  }
+}
+
+class _LatarKucingTransisi extends PageTransitionsBuilder {
+  const _LatarKucingTransisi();
+
+  @override
+  Widget buildTransitions<T>(PageRoute<T> route, BuildContext context, Animation<double> animation,
+      Animation<double> secondaryAnimation, Widget child) {
+    return const ZoomPageTransitionsBuilder()
+        .buildTransitions(route, context, animation, secondaryAnimation, LatarKucingReno(child: child));
+  }
 }
 
 Color _contoh(TemaApp t) => switch (t) {
