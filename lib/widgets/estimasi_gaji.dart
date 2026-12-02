@@ -192,7 +192,7 @@ class EstimasiGajiScreen extends StatelessWidget {
               const Divider(),
               if (bonus.isEmpty) _baris('Bonus', 'Belum ada yang tercapai'),
               for (final b in bonus)
-                _baris(b['grup'] == 'avanto' ? '${b['nama']} · 100%' : 'Bonus: ${b['nama']}',
+                _baris(b['grup'] == 'avanto' || b['grup'] == 'po_reno17' ? '${b['nama']} · 100%' : 'Bonus: ${b['nama']}',
                     '+${rupiah(toNum(b['jumlah']))}', hijau: true),
               if (denda.isEmpty) _baris('Denda', 'Tidak ada'),
               for (final d in denda)

@@ -44,6 +44,7 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
     final hp = toNum(r['total_hp_tier']);
     final iot = toNum(r['total_iot']);
     final av = toNum(r['total_avanto']);
+    final po = toNum(r['total_po_reno17']);
     final c = Colors.teal.shade700;
     final hariIni = isSameDay(widget.tanggal, wibToday());
     return Card(
@@ -59,8 +60,8 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(hariIni ? 'Insentif hari ini' : 'Insentif ${tglPendek(widget.tanggal)}',
                     style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text(rupiah(hp + iot + av), style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: c)),
-                Text('HP ${rupiah(hp)} · IoT ${rupiah(iot)}${av > 0 ? ' · Avanto ${rupiah(av)}' : ''} · ketuk untuk rincian',
+                Text(rupiah(hp + iot + av + po), style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: c)),
+                Text('HP ${rupiah(hp)} · IoT ${rupiah(iot)}${av > 0 ? ' · Avanto ${rupiah(av)}' : ''}${po > 0 ? ' · PO Reno 17 ${rupiah(po)}' : ''} · ketuk untuk rincian',
                     style: Theme.of(context).textTheme.bodySmall),
               ]),
             ),
@@ -77,6 +78,7 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
     final v2 = toNum(r['versi']) >= 2;
     final avanto = asList(r['avanto']);
     final totalAv = toNum(r['total_avanto']);
+    final totalPo = toNum(r['total_po_reno17']);
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
@@ -141,10 +143,14 @@ class _InsentifHariCardState extends State<InsentifHariCard> {
             _baris('Insentif IoT penuh', rupiah(toNum(r['total_iot_penuh']))),
             _baris('Insentif IoT x ${persen.toStringAsFixed(0)}%', rupiah(toNum(r['total_iot'])), tebal: true),
             _baris('Insentif Avanto (100%)', rupiah(totalAv), tebal: true),
+            if (totalPo > 0)
+              _baris('Bonus PO Reno 17 · ${angka(toNum(r['po_reno17_unit']))} unit × ${rupiah(toNum(r['po_reno17_per_unit']))}',
+                  rupiah(totalPo),
+                  tebal: true),
           ] else
             _baris('Insentif IoT (100%)', rupiah(toNum(r['total_iot'])), tebal: true),
           const Divider(height: 16),
-          _baris('TOTAL', rupiah(toNum(r['total_hp_tier']) + toNum(r['total_iot']) + totalAv), tebal: true),
+          _baris('TOTAL', rupiah(toNum(r['total_hp_tier']) + toNum(r['total_iot']) + totalAv + totalPo), tebal: true),
         ]),
       ),
     );

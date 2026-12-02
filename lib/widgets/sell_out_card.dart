@@ -5,6 +5,7 @@ import '../data/nka.dart';
 import '../screens/riwayat_fokus_screen.dart';
 import '../services/session.dart';
 import '../utils.dart';
+import 'pengumuman.dart';
 
 /// Timegone: tanggal / jumlah hari di bulan itu (10/30 = 33%).
 class TimegoneBar extends StatelessWidget {
@@ -107,6 +108,7 @@ class SellOutCard extends StatelessWidget {
           _Metrik('Fokus Reno 16', toNum(bulan['fokus_reno16']), toNum(target['fokus_reno16']),
               toNum(hari['fokus_reno16']), unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('Reno 16')),
         ],
+        sisipSetelahBarisPertama: const PengumumanBanner(),
       ),
       _section(
         context,
@@ -121,7 +123,8 @@ class SellOutCard extends StatelessWidget {
     ]);
   }
 
-  Widget _section(BuildContext context, String title, IconData icon, String sub, List<_Metrik> tiles) {
+  Widget _section(BuildContext context, String title, IconData icon, String sub, List<_Metrik> tiles,
+      {Widget? sisipSetelahBarisPertama}) {
     final c = Theme.of(context).colorScheme.primary;
     final rows = <Widget>[];
     for (var i = 0; i < tiles.length; i += 2) {
@@ -135,6 +138,7 @@ class SellOutCard extends StatelessWidget {
           ]),
         ),
       ));
+      if (i == 0 && sisipSetelahBarisPertama != null) rows.add(sisipSetelahBarisPertama);
     }
     return Card(
       child: Padding(

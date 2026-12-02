@@ -38,10 +38,14 @@ const _lainLabel = {
   'avanto_lt2': 'Avanto: harga < 2 jt',
   'avanto_2to5': 'Avanto: harga 2 - < 5 jt',
   'avanto_ge5': 'Avanto: harga ≥ 5 jt',
+  'po_reno17': 'Bonus per unit PO Reno 17 Series',
 };
 
 /// Nilai bawaan insentif tambahan Avanto bila belum diatur.
 const _avantoBawaan = {'avanto_lt2': 15000, 'avanto_2to5': 20000, 'avanto_ge5': 25000};
+
+/// Nilai bawaan bonus PO Reno 17 Series bila belum diatur.
+const _poBawaan = {'po_reno17': 50000};
 
 /// Kelola KPI & insentif per area per bulan: UMR, tier, potongan gaji, bonus & denda,
 /// insentif per produk HP & IoT. PIC semua area, TL & Trainer areanya sendiri.
@@ -139,7 +143,7 @@ class _KpiScreenState extends State<KpiScreen> {
         ..addAll({for (final p in _produk) toNum(p['id']).toInt(): TextEditingController(text: '${ins[toNum(p['id']).toInt()] ?? 0}')});
       _lain
         ..clear()
-        ..addAll({for (final k in _lainLabel.keys) k: TextEditingController(text: '${lain[k] ?? _avantoBawaan[k] ?? 0}')});
+        ..addAll({for (final k in _lainLabel.keys) k: TextEditingController(text: '${lain[k] ?? _avantoBawaan[k] ?? _poBawaan[k] ?? 0}')});
     } catch (e) {
       _error = errMsg(e);
     }
@@ -392,6 +396,7 @@ class _KpiScreenState extends State<KpiScreen> {
     final list = _produk.where((p) => p['tipe'] == tipe).toList();
     final kodeLain = tipe == 'HP' ? ['hp_lt2', 'hp_2to3', 'hp_gt3', 'hp_reno', 'hp_find'] : ['iot_lain'];
     final kodeAvanto = tipe == 'HP' ? _avantoBawaan.keys.toList() : <String>[];
+    final kodePo = tipe == 'HP' ? _poBawaan.keys.toList() : <String>[];
     String? grup;
     final rows = <Widget>[];
     for (final p in list) {
@@ -415,13 +420,19 @@ class _KpiScreenState extends State<KpiScreen> {
                 style: TextStyle(fontSize: 12)),
             for (final k in kodeAvanto) _nilaiRow(_lainLabel[k]!, _lain[k]!),
           ],
+          if (kodePo.isNotEmpty) ...[
+            const SectionHeader('Bonus PO Reno 17 Series'),
+            const Text('Per unit PO Reno 17 Series yang diinput di toko. Dibayar 100%, tidak dikali persen tier.',
+                style: TextStyle(fontSize: 12)),
+            for (final k in kodePo) _nilaiRow(_lainLabel[k]!, _lain[k]!),
+          ],
         ]),
       ),
       SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: FilledButton.icon(
-            onPressed: _busy ? null : () => _simpanInsentif(list, [...kodeLain, ...kodeAvanto]),
+            onPressed: _busy ? null : () => _simpanInsentif(list, [...kodeLain, ...kodeAvanto, ...kodePo]),
             icon: const Icon(Icons.save),
             label: Text('Simpan insentif ${tipe == 'HP' ? 'HP' : 'IoT'}'),
             style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
