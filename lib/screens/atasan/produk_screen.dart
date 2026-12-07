@@ -126,6 +126,9 @@ class _ProdukFormState extends State<_ProdukForm> {
   late bool _aktif = widget.produk?['aktif'] != false;
   bool _busy = false;
 
+  /// Tipe fokus yang boleh dipilih: HP (A7 Pro, Reno 16), IoT (Watch 5).
+  List<String> get _pilihanFokus => _tipe == 'HP' ? const ['A7 Pro', 'Reno 16'] : const ['Watch 5'];
+
   @override
   void dispose() {
     _nama.dispose();
@@ -149,7 +152,7 @@ class _ProdukFormState extends State<_ProdukForm> {
         'nama': nama,
         'grup': grup,
         'harga': harga,
-        'fokus': _tipe == 'HP' ? _fokus : null,
+        'fokus': _pilihanFokus.contains(_fokus) ? _fokus : null,
         'aktif': _aktif,
       };
       if (widget.produk == null) {
@@ -197,19 +200,17 @@ class _ProdukFormState extends State<_ProdukForm> {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(labelText: 'Harga (Rp) *', prefixText: 'Rp '),
           ),
-          if (_tipe == 'HP') ...[
-            const SizedBox(height: 12),
-            DropdownButtonFormField<String?>(
-              initialValue: _fokus,
-              decoration: const InputDecoration(labelText: 'Tipe fokus'),
-              items: const [
-                DropdownMenuItem(value: null, child: Text('Bukan tipe fokus')),
-                DropdownMenuItem(value: 'A7 Pro', child: Text('A7 Pro')),
-                DropdownMenuItem(value: 'Reno 16', child: Text('Reno 16')),
-              ],
-              onChanged: (v) => setState(() => _fokus = v),
-            ),
-          ],
+          const SizedBox(height: 12),
+          DropdownButtonFormField<String?>(
+            key: ValueKey('fokus-$_tipe'),
+            initialValue: _pilihanFokus.contains(_fokus) ? _fokus : null,
+            decoration: const InputDecoration(labelText: 'Tipe fokus'),
+            items: [
+              const DropdownMenuItem(value: null, child: Text('Bukan tipe fokus')),
+              for (final f in _pilihanFokus) DropdownMenuItem(value: f, child: Text(f)),
+            ],
+            onChanged: (v) => setState(() => _fokus = v),
+          ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _aktif,

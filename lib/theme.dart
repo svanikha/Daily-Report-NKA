@@ -9,9 +9,8 @@ const _renoLatar = Color(0xFFDCE8FC);
 
 /// Pilihan tema aplikasi.
 enum TemaApp {
-  terang('Terang', Icons.light_mode),
-  gelap('Gelap', Icons.dark_mode),
-  reno('Biru Reno 17 (kucing)', Icons.pets);
+  reno('Biru Reno 17 (kucing)', Icons.pets),
+  gelap('Gelap', Icons.dark_mode);
 
   final String label;
   final IconData icon;
@@ -19,7 +18,7 @@ enum TemaApp {
 }
 
 /// Tema yang sedang dipakai; disimpan di HP (per perangkat).
-final temaAktif = ValueNotifier<TemaApp>(TemaApp.terang);
+final temaAktif = ValueNotifier<TemaApp>(TemaApp.reno);
 
 bool get modeGelap => temaAktif.value == TemaApp.gelap;
 
@@ -36,10 +35,9 @@ Color get teks87 => modeGelap ? Colors.white.withValues(alpha: 0.87) : Colors.bl
 Color get latarLuar => switch (temaAktif.value) {
       TemaApp.gelap => const Color(0xFF0B0F0D),
       TemaApp.reno => const Color(0xFFC9DBF8),
-      TemaApp.terang => const Color(0xFFE3E9E6),
     };
 
-/// Palet warna gambar laporan harian PC, mengikuti tema yang dipilih.
+/// Palet warna gambar laporan harian PC.
 class WarnaLaporan {
   final Color latar, tinta, redup, aksen, tint, garis, panel, zebra, batas;
   const WarnaLaporan({
@@ -55,49 +53,38 @@ class WarnaLaporan {
   });
 }
 
-WarnaLaporan get warnaLaporan => switch (temaAktif.value) {
-      TemaApp.terang => const WarnaLaporan(
-          latar: Colors.white,
-          tinta: Color(0xFF1B2421),
-          redup: Color(0xFF66736E),
-          aksen: brandGreen,
-          tint: Color(0xFFF1F8F4),
-          garis: Color(0xFFE4E9E7),
-          panel: Color(0xFFF1F4F3),
-          zebra: Color(0xFFFAFBFB),
-          batas: Color(0xFFDDE3E1),
-        ),
-      TemaApp.reno => const WarnaLaporan(
-          latar: Color(0xFFFAFCFF),
-          tinta: Color(0xFF1A2233),
-          redup: Color(0xFF5F6B80),
-          aksen: renoBlue,
-          tint: Color(0xFFEAF1FD),
-          garis: Color(0xFFDCE6F7),
-          panel: Color(0xFFEEF3FC),
-          zebra: Color(0xFFF6F9FE),
-          batas: Color(0xFFD3DEF2),
-        ),
-      TemaApp.gelap => const WarnaLaporan(
-          latar: Color(0xFF1C2220),
-          tinta: Color(0xFFE8ECEA),
-          redup: Color(0xFF9AA5A0),
-          aksen: Color(0xFF2E9E6A),
-          tint: Color(0xFF22302A),
-          garis: Color(0xFF2E3833),
-          panel: Color(0xFF242B28),
-          zebra: Color(0xFF202725),
-          batas: Color(0xFF34403B),
-        ),
-    };
+/// Laporan harian PC selalu bergaya biru Reno 17 untuk semua akun, apa pun tema HP-nya,
+/// agar gambar yang dibagikan ke grup seragam.
+const warnaLaporan = WarnaLaporan(
+  latar: Color(0xFFFAFCFF),
+  tinta: Color(0xFF1A2233),
+  redup: Color(0xFF5F6B80),
+  aksen: renoBlue,
+  tint: Color(0xFFEAF1FD),
+  garis: Color(0xFFDCE6F7),
+  panel: Color(0xFFEEF3FC),
+  zebra: Color(0xFFF6F9FE),
+  batas: Color(0xFFD3DEF2),
+);
 
 const _kunci = 'tema_app';
+
+/// Penanda bahwa HP ini sudah dipindah otomatis ke tema Reno 17 kucing (sekali saja).
+const _kunciPindahReno = 'tema_pindah_reno17';
 
 Future<void> muatTema() async {
   try {
     final p = await SharedPreferences.getInstance();
     final n = p.getString(_kunci);
-    temaAktif.value = TemaApp.values.firstWhere((t) => t.name == n, orElse: () => TemaApp.terang);
+    // Sekali saja: semua HP dipindah ke tema Reno 17 kucing (tema hijau sudah dihapus).
+    // Setelah itu pilihan Gelap tetap dihormati bila dipilih ulang.
+    if (p.getBool(_kunciPindahReno) != true) {
+      await p.setString(_kunci, TemaApp.reno.name);
+      await p.setBool(_kunciPindahReno, true);
+      temaAktif.value = TemaApp.reno;
+      return;
+    }
+    temaAktif.value = TemaApp.values.firstWhere((t) => t.name == n, orElse: () => TemaApp.reno);
   } catch (_) {}
 }
 
@@ -109,7 +96,7 @@ Future<void> simpanTema(TemaApp t) async {
   } catch (_) {}
 }
 
-ThemeData buildTheme([TemaApp tema = TemaApp.terang]) {
+ThemeData buildTheme([TemaApp tema = TemaApp.reno]) {
   switch (tema) {
     case TemaApp.gelap:
       final scheme = ColorScheme.fromSeed(
@@ -151,23 +138,6 @@ ThemeData buildTheme([TemaApp tema = TemaApp.terang]) {
         cardTheme: const CardThemeData(color: Color(0xF2F7FAFF)),
         appBarTheme: const AppBarTheme(
           backgroundColor: Color(0xE65B86DB),
-          foregroundColor: Colors.white,
-          centerTitle: false,
-        ),
-        inputDecorationTheme: const InputDecorationTheme(
-          border: OutlineInputBorder(),
-          filled: true,
-          fillColor: Colors.white,
-        ),
-      );
-    case TemaApp.terang:
-      final scheme = ColorScheme.fromSeed(seedColor: brandGreen, primary: brandGreen);
-      return ThemeData(
-        useMaterial3: true,
-        colorScheme: scheme,
-        scaffoldBackgroundColor: const Color(0xFFF5F7F6),
-        appBarTheme: const AppBarTheme(
-          backgroundColor: brandGreen,
           foregroundColor: Colors.white,
           centerTitle: false,
         ),
@@ -246,7 +216,6 @@ class _LatarKucingTransisi extends PageTransitionsBuilder {
 }
 
 Color _contoh(TemaApp t) => switch (t) {
-      TemaApp.terang => brandGreen,
       TemaApp.gelap => Colors.blueGrey.shade800,
       TemaApp.reno => renoBlue,
     };

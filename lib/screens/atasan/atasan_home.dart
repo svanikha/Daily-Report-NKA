@@ -32,6 +32,7 @@ import 'kewajiban_screen.dart';
 import 'kpi_screen.dart';
 import 'offday_screen.dart';
 import 'pesan_screen.dart';
+import 'pengumuman_screen.dart';
 import 'storage_screen.dart';
 import 'produk_screen.dart';
 import 'target_screen.dart';
@@ -607,9 +608,19 @@ class _AtasanHomeState extends State<AtasanHome> {
           child: ListTile(
             leading: const Icon(Icons.lock_reset),
             title: const Text('Akun TL & Trainer'),
-            subtitle: const Text('Reset password TL dan Trainer yang lupa password'),
+            subtitle: const Text('Tambah, ubah, hapus, reset password TL & Trainer'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => go(const AkunAtasanScreen()),
+          ),
+        ),
+      if (me.isPic)
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.campaign),
+            title: const Text('Pengumuman beranda'),
+            subtitle: const Text('Tambah, ubah, sembunyikan pengumuman di atas tipe fokus'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => go(const PengumumanScreen()),
           ),
         ),
       if (me.isPic)

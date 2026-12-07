@@ -10,6 +10,9 @@ class PengumumanBanner extends StatefulWidget {
 
   static Future<List<Map<String, dynamic>>>? _cache;
 
+  /// Dipanggil setelah pengumuman diubah, agar banner memuat ulang saat tampil lagi.
+  static void segarkan() => _cache = null;
+
   static Future<List<Map<String, dynamic>>> _muat() => _cache ??= () async {
         try {
           final r = await Session.db

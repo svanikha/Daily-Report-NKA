@@ -41,6 +41,7 @@ input Rajawali / PC offday, jadwal offday, produk & harga, target bulanan.
 26. `supabase/tahap2o.sql` → KPI sesuai tabel (50% UMR bila value < 70 jt, IoT ≥ 2 jt masuk unit/value, IoT × persen tier), insentif Avanto, estimasi pencapaian per toko.
 27. `supabase/tahap2p.sql` → PO Reno 17 Series (produk Reno 17 harga 0 dulu, tabel PO, ringkasan PO & sell out).
 28. `supabase/tahap2q.sql` → insentif A6C naik (35K/45K), bonus PO Reno 17 Series 50K/unit, pengumuman di beranda.
+29. `supabase/tahap2r.sql` → produk Watch 5 Series (fokus Watch 5), pengumuman bisa diedit MT/PIC, MT/PIC tambah & hapus akun TL/Trainer.
 
 ## Peran
 

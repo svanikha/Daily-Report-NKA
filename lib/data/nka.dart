@@ -134,6 +134,7 @@ const targetDefs = [
   TargetDef('value', 'Value HP', rupiah: true),
   TargetDef('fokus_a7pro', 'Tipe fokus A7 Pro'),
   TargetDef('fokus_reno16', 'Tipe fokus Reno 16'),
+  TargetDef('fokus_watch5', 'Tipe fokus Watch 5'),
   TargetDef('iot', 'IoT (unit)'),
 ];
 

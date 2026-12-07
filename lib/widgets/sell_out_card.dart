@@ -78,7 +78,7 @@ class SellOutCard extends StatelessWidget {
   final VoidCallback? onTapHp;
   final VoidCallback? onTapIot;
 
-  /// Ketuk kotak tipe fokus ('A7 Pro' / 'Reno 16'): riwayat penjualan tersaring ke tipe fokus.
+  /// Ketuk kotak tipe fokus ('A7 Pro' / 'Reno 16' / 'Watch 5'): riwayat penjualan tersaring ke tipe fokus.
   final void Function(String fokus)? onTapFokus;
   const SellOutCard(
       {super.key,
@@ -118,6 +118,8 @@ class SellOutCard extends StatelessWidget {
         [
           _Metrik('Unit IoT', toNum(bulan['iot']), toNum(target['iot']), toNum(hari['iot']), unit, hk, onTap: onTapIot),
           _Metrik('Value IoT', toNum(bulan['iot_value']), 0, toNum(hari['iot_value']), rupiahSingkat, hk, onTap: onTapIot),
+          _Metrik('Fokus Watch 5', toNum(bulan['fokus_watch5']), toNum(target['fokus_watch5']),
+              toNum(hari['fokus_watch5']), unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('Watch 5')),
         ],
       ),
     ]);

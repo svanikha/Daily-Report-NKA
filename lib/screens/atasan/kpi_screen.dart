@@ -395,7 +395,8 @@ class _KpiScreenState extends State<KpiScreen> {
   Widget _tabInsentif(String tipe) {
     final list = _produk.where((p) => p['tipe'] == tipe).toList();
     final kodeLain = tipe == 'HP' ? ['hp_lt2', 'hp_2to3', 'hp_gt3', 'hp_reno', 'hp_find'] : ['iot_lain'];
-    final kodeAvanto = tipe == 'HP' ? _avantoBawaan.keys.toList() : <String>[];
+    // Avanto berlaku untuk HP maupun IoT (kode sama), jadi tampil di kedua tab.
+    final kodeAvanto = _avantoBawaan.keys.toList();
     final kodePo = tipe == 'HP' ? _poBawaan.keys.toList() : <String>[];
     String? grup;
     final rows = <Widget>[];
