@@ -5,7 +5,7 @@ import '../data/nka.dart';
 import '../screens/riwayat_fokus_screen.dart';
 import '../services/session.dart';
 import '../utils.dart';
-import 'pengumuman.dart';
+import '../data/fokus.dart';
 
 /// Timegone: tanggal / jumlah hari di bulan itu (10/30 = 33%).
 class TimegoneBar extends StatelessWidget {
@@ -78,7 +78,7 @@ class SellOutCard extends StatelessWidget {
   final VoidCallback? onTapHp;
   final VoidCallback? onTapIot;
 
-  /// Ketuk kotak tipe fokus ('A7 Pro' / 'Reno 16' / 'Watch 5'): riwayat penjualan tersaring ke tipe fokus.
+  /// Ketuk kotak tipe fokus (nama tipe fokus, misal 'Reno 17'): riwayat penjualan tersaring ke tipe fokus.
   final void Function(String fokus)? onTapFokus;
   const SellOutCard(
       {super.key,
@@ -103,12 +103,8 @@ class SellOutCard extends StatelessWidget {
         [
           _Metrik('Unit HP', toNum(bulan['unit']), toNum(target['unit']), toNum(hari['unit']), unit, hk, onTap: onTapHp),
           _Metrik('Value HP', toNum(bulan['value']), toNum(target['value']), toNum(hari['value']), rupiahSingkat, hk, onTap: onTapHp),
-          _Metrik('Fokus A7 Pro', toNum(bulan['fokus_a7pro']), toNum(target['fokus_a7pro']), toNum(hari['fokus_a7pro']),
-              unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('A7 Pro')),
-          _Metrik('Fokus Reno 16', toNum(bulan['fokus_reno16']), toNum(target['fokus_reno16']),
-              toNum(hari['fokus_reno16']), unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('Reno 16')),
+          for (final f in FokusData.hp) _fokus(f, unit),
         ],
-        sisipSetelahBarisPertama: const PengumumanBanner(),
       ),
       _section(
         context,
@@ -118,15 +114,24 @@ class SellOutCard extends StatelessWidget {
         [
           _Metrik('Unit IoT', toNum(bulan['iot']), toNum(target['iot']), toNum(hari['iot']), unit, hk, onTap: onTapIot),
           _Metrik('Value IoT', toNum(bulan['iot_value']), 0, toNum(hari['iot_value']), rupiahSingkat, hk, onTap: onTapIot),
-          _Metrik('Fokus Watch 5', toNum(bulan['fokus_watch5']), toNum(target['fokus_watch5']),
-              toNum(hari['fokus_watch5']), unit, hk, onTap: onTapFokus == null ? null : () => onTapFokus!('Watch 5')),
+          for (final f in FokusData.iot) _fokus(f, unit),
         ],
       ),
     ]);
   }
 
-  Widget _section(BuildContext context, String title, IconData icon, String sub, List<_Metrik> tiles,
-      {Widget? sisipSetelahBarisPertama}) {
+  /// Kotak capaian satu tipe fokus (data & target memakai kunci 'fokus:<id>').
+  _Metrik _fokus(TipeFokus f, String Function(num) unit) => _Metrik(
+        'Fokus ${f.nama}',
+        toNum(bulan[f.kunci]),
+        toNum(target[f.kunci]),
+        toNum(hari[f.kunci]),
+        unit,
+        hk,
+        onTap: onTapFokus == null ? null : () => onTapFokus!(f.nama),
+      );
+
+  Widget _section(BuildContext context, String title, IconData icon, String sub, List<_Metrik> tiles) {
     final c = Theme.of(context).colorScheme.primary;
     final rows = <Widget>[];
     for (var i = 0; i < tiles.length; i += 2) {
@@ -140,7 +145,6 @@ class SellOutCard extends StatelessWidget {
           ]),
         ),
       ));
-      if (i == 0 && sisipSetelahBarisPertama != null) rows.add(sisipSetelahBarisPertama);
     }
     return Card(
       child: Padding(

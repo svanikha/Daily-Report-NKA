@@ -108,7 +108,7 @@ class _PengumumanScreenState extends State<PengumumanScreen> {
   Widget build(BuildContext context) {
     final out = <Widget>[
       if (_busy) const LinearProgressIndicator(),
-      const InfoBanner('Pengumuman aktif tampil di atas kotak tipe fokus di beranda semua akun. '
+      const InfoBanner('Pengumuman aktif tampil paling atas di beranda semua akun. '
           'Matikan saklar untuk menyembunyikan tanpa menghapus.'),
       if (_rows.isEmpty) const EmptyState(icon: Icons.campaign, text: 'Belum ada pengumuman'),
       for (final p in _rows)

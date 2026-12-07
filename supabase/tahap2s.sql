@@ -10,6 +10,7 @@ update public.pengaturan set nilai = '0' where kunci = 'simpan_apk';
 insert into public.pengaturan (kunci, nilai) values ('simpan_apk', '0') on conflict (kunci) do nothing;
 
 -- Langsung bersihkan sekarang (lewat edge function, file benar-benar terhapus dari storage)
-select public.jalankan_bersihkan('manual');
+-- Pemicu 'jadwal' (sama seperti cron harian), karena SQL Editor tidak login sebagai akun PIC.
+select public.jalankan_bersihkan('jadwal');
 
 select kunci, nilai from public.pengaturan where kunci = 'simpan_apk';

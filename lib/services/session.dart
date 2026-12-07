@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart' show ValueNotifier;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../data/fokus.dart';
 import '../utils.dart';
 
 /// Titik GPS toko. Satu toko bisa punya lebih dari satu titik (Erafone Pangkalanbun).
@@ -118,6 +119,7 @@ class Session {
       return null;
     }
     current = Profile.fromMap(asMap(res));
+    await FokusData.muat();
     return current;
   }
 }

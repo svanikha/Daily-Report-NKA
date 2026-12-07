@@ -1,5 +1,6 @@
 import '../services/session.dart';
 import '../utils.dart';
+import 'fokus.dart';
 
 /// Cara bayar penjualan HP (disimpan di sales.metode + sales.cara_bayar).
 const cashViaList = ['Transfer', 'Tunai'];
@@ -129,14 +130,14 @@ class TargetDef {
   const TargetDef(this.jenis, this.label, {this.rupiah = false});
 }
 
-const targetDefs = [
-  TargetDef('unit', 'Unit HP'),
-  TargetDef('value', 'Value HP', rupiah: true),
-  TargetDef('fokus_a7pro', 'Tipe fokus A7 Pro'),
-  TargetDef('fokus_reno16', 'Tipe fokus Reno 16'),
-  TargetDef('fokus_watch5', 'Tipe fokus Watch 5'),
-  TargetDef('iot', 'IoT (unit)'),
-];
+/// Target bulanan toko: unit, value, IoT, lalu satu baris per tipe fokus aktif (diatur MT & PIC NKA).
+List<TargetDef> get targetDefs => [
+      const TargetDef('unit', 'Unit HP'),
+      const TargetDef('value', 'Value HP', rupiah: true),
+      for (final f in FokusData.hp) TargetDef(f.kunci, 'Tipe fokus ${f.nama}'),
+      const TargetDef('iot', 'IoT (unit)'),
+      for (final f in FokusData.iot) TargetDef(f.kunci, 'Tipe fokus ${f.nama}'),
+    ];
 
 /// Satu toko pada satu tanggal: konteks semua layar input harian.
 /// Dipakai PC (tokonya sendiri, hari ini) dan TL/Trainer/PIC (toko di cakupannya).

@@ -85,6 +85,18 @@ class _StokScreenState extends State<StokScreen> {
               .eq('store_id', t.storeId)
               .eq('tanggal', _sumberAwal!));
           qty = {for (final r in rows) toNum(r['product_id']).toInt(): toNum(r['qty']).toInt()};
+          // Stok otomatis berkurang: kurangi penjualan setelah tanggal stok terakhir s.d. hari ini.
+          // (Penjualan di tanggal stok terakhir sudah dikurangi langsung di server.)
+          final terjual = asList(await db
+              .from('sales')
+              .select('product_id,qty')
+              .eq('store_id', t.storeId)
+              .gt('tanggal', _sumberAwal!)
+              .lte('tanggal', t.tgl));
+          for (final s in terjual) {
+            final id = toNum(s['product_id']).toInt();
+            if (qty.containsKey(id)) qty[id] = (qty[id]! - toNum(s['qty']).toInt()).clamp(0, 9999);
+          }
         }
       }
       for (final c in _c.values) {
@@ -187,7 +199,7 @@ class _StokScreenState extends State<StokScreen> {
                     InfoBanner(
                       _sumberAwal == null
                           ? 'Isi jumlah stok setiap produk.'
-                          : 'Angka awal = stok ${tgl(parseDate(_sumberAwal!))}. Ubah yang berbeda saja.',
+                          : 'Angka awal = stok ${tgl(parseDate(_sumberAwal!))} dikurangi penjualan sesudahnya. Ubah yang berbeda saja.',
                     ),
                   if (kosongFokus.isNotEmpty)
                     InfoBanner('Stok kosong tipe fokus: ${kosongFokus.join(', ')}',
@@ -227,7 +239,7 @@ class _StokScreenState extends State<StokScreen> {
             ? 'Stok diupdate PC pukul ${jamMenit(_waktuInput!)} WIB.'
             : (_sumberAwal == null
                 ? 'Stok hari ini belum diupdate.'
-                : 'Stok hari ini belum diupdate. Angka di bawah = stok terakhir ${tgl(parseDate(_sumberAwal!))}.'),
+                : 'Stok hari ini belum diupdate. Angka di bawah = stok terakhir ${tgl(parseDate(_sumberAwal!))} dikurangi penjualan sesudahnya.'),
         icon: _waktuInput != null ? Icons.check_circle : Icons.schedule,
         color: _waktuInput != null ? Colors.green.shade700 : Colors.orange.shade800,
       ),

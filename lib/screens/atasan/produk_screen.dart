@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../../data/fokus.dart';
 import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/widgets.dart';
@@ -126,8 +127,10 @@ class _ProdukFormState extends State<_ProdukForm> {
   late bool _aktif = widget.produk?['aktif'] != false;
   bool _busy = false;
 
-  /// Tipe fokus yang boleh dipilih: HP (A7 Pro, Reno 16), IoT (Watch 5).
-  List<String> get _pilihanFokus => _tipe == 'HP' ? const ['A7 Pro', 'Reno 16'] : const ['Watch 5'];
+  /// Tipe fokus aktif yang sesuai tipe produk (diatur MT & PIC NKA di menu Tipe fokus).
+  List<String> get _pilihanFokus => [for (final f in FokusData.daftar) if (f.tipe == _tipe) f.nama];
+
+  bool get _bolehFokus => Session.current?.isPic ?? false;
 
   @override
   void dispose() {
@@ -152,7 +155,8 @@ class _ProdukFormState extends State<_ProdukForm> {
         'nama': nama,
         'grup': grup,
         'harga': harga,
-        'fokus': _pilihanFokus.contains(_fokus) ? _fokus : null,
+        // Tipe fokus hanya diubah oleh MT & PIC NKA (dijaga juga di server).
+        if (_bolehFokus) 'fokus': _pilihanFokus.contains(_fokus) ? _fokus : null,
         'aktif': _aktif,
       };
       if (widget.produk == null) {
@@ -200,17 +204,19 @@ class _ProdukFormState extends State<_ProdukForm> {
             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
             decoration: const InputDecoration(labelText: 'Harga (Rp) *', prefixText: 'Rp '),
           ),
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String?>(
-            key: ValueKey('fokus-$_tipe'),
-            initialValue: _pilihanFokus.contains(_fokus) ? _fokus : null,
-            decoration: const InputDecoration(labelText: 'Tipe fokus'),
-            items: [
-              const DropdownMenuItem(value: null, child: Text('Bukan tipe fokus')),
-              for (final f in _pilihanFokus) DropdownMenuItem(value: f, child: Text(f)),
-            ],
-            onChanged: (v) => setState(() => _fokus = v),
-          ),
+          if (_bolehFokus) ...[
+            const SizedBox(height: 12),
+            DropdownButtonFormField<String?>(
+              key: ValueKey('fokus-$_tipe'),
+              initialValue: _pilihanFokus.contains(_fokus) ? _fokus : null,
+              decoration: const InputDecoration(labelText: 'Tipe fokus'),
+              items: [
+                const DropdownMenuItem(value: null, child: Text('Bukan tipe fokus')),
+                for (final f in _pilihanFokus) DropdownMenuItem(value: f, child: Text(f)),
+              ],
+              onChanged: (v) => setState(() => _fokus = v),
+            ),
+          ],
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
             value: _aktif,

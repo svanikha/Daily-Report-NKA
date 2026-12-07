@@ -43,6 +43,7 @@ input Rajawali / PC offday, jadwal offday, produk & harga, target bulanan.
 28. `supabase/tahap2q.sql` → insentif A6C naik (35K/45K), bonus PO Reno 17 Series 50K/unit, pengumuman di beranda.
 29. `supabase/tahap2r.sql` → produk Watch 5 Series (fokus Watch 5), pengumuman bisa diedit MT/PIC, MT/PIC tambah & hapus akun TL/Trainer.
 30. `supabase/tahap2s.sql` → hapus semua APK lama di Supabase Storage (±138 MB), pembersihan harian menyimpan 0 APK.
+31. `supabase/tahap2t.sql` → tipe fokus diatur MT/PIC (Reno 17 & Watch 5), Reno 17 Pick up/Reguler, stok berkurang otomatis saat terjual.
 
 ## Peran
 

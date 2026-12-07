@@ -48,7 +48,7 @@ class _PengumumanBannerState extends State<PengumumanBanner> {
     if (_list.isEmpty) return const SizedBox.shrink();
     final c = Theme.of(context).colorScheme.primary;
     return Padding(
-      padding: const EdgeInsets.only(top: 8),
+      padding: const EdgeInsets.only(bottom: 4),
       child: Column(children: [
         for (final p in _list)
           Container(

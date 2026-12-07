@@ -27,6 +27,7 @@ class _SaleFormState extends State<SaleForm> {
   String? _metode; // Cash | Kredit
   String? _caraBayar;
   String? _kategori; // Walk-in | Databased | Online
+  String? _jenis; // Pick up | Reguler (khusus Reno 17 Series)
   late DateTime _tanggal = widget.toko.tanggal;
 
   bool get _ubah => widget.sale != null;
@@ -41,6 +42,7 @@ class _SaleFormState extends State<SaleForm> {
       _metode = s['metode'] as String?;
       _caraBayar = s['cara_bayar'] as String?;
       _kategori = s['kategori_user'] as String?;
+      _jenis = s['jenis_penjualan'] as String?;
       _tanggal = parseDate('${s['tanggal']}');
     }
   }
@@ -52,6 +54,12 @@ class _SaleFormState extends State<SaleForm> {
   }
 
   bool get _isHp => widget.tipe == 'HP';
+
+  /// Penjualan Reno 17 Series wajib memilih Pick up / Reguler.
+  bool get _isReno17 {
+    // TODO(human): tentukan cara mengenali produk Reno 17 Series (lihat penjelasan di chat).
+    return '${_product?['nama'] ?? ''}'.toUpperCase().contains('RENO 17');
+  }
   num get _harga => toNum(_product?['harga']);
   bool get _bukanHariIni => !isSameDay(_tanggal, wibToday());
 
@@ -82,6 +90,10 @@ class _SaleFormState extends State<SaleForm> {
       showMsg(context, 'Pilih kategori user: Walk-in, Databased, atau Online');
       return;
     }
+    if (_isReno17 && _jenis == null) {
+      showMsg(context, 'Pilih jenis penjualan Reno 17: Pick up atau Reguler');
+      return;
+    }
     if (_isHp && _metode == null) {
       showMsg(context, 'Pilih metode pembayaran: Cash atau Kredit');
       return;
@@ -109,6 +121,7 @@ class _SaleFormState extends State<SaleForm> {
           'metode': _metode,
           'cara_bayar': _caraBayar,
           'kategori_user': _kategori,
+          'jenis_penjualan': _isReno17 ? _jenis : null,
         }).eq('id', '${widget.sale!['id']}');
         if (mounted) Navigator.pop(context, true);
         return;
@@ -126,6 +139,7 @@ class _SaleFormState extends State<SaleForm> {
         'metode': _metode,
         'cara_bayar': _caraBayar,
         'kategori_user': _kategori,
+        'jenis_penjualan': _isReno17 ? _jenis : null,
       });
       // Ada penjualan: tanda "tidak ada penjualan" untuk tanggal itu tidak berlaku lagi.
       try {
@@ -198,6 +212,20 @@ class _SaleFormState extends State<SaleForm> {
             trailing: Text(rupiah(_harga * _qty), style: t.titleLarge?.copyWith(fontWeight: FontWeight.bold)),
           ),
         ),
+        if (_isReno17) ...[
+          const SizedBox(height: 16),
+          const Text('Jenis penjualan Reno 17 *', style: TextStyle(fontWeight: FontWeight.w600)),
+          const SizedBox(height: 8),
+          SegmentedButton<String>(
+            emptySelectionAllowed: true,
+            segments: const [
+              ButtonSegment(value: 'Pick up', label: Text('Pick up'), icon: Icon(Icons.shopping_bag)),
+              ButtonSegment(value: 'Reguler', label: Text('Reguler'), icon: Icon(Icons.storefront)),
+            ],
+            selected: {if (_jenis != null) _jenis!},
+            onSelectionChanged: (s) => setState(() => _jenis = s.isEmpty ? null : s.first),
+          ),
+        ],
         const SizedBox(height: 16),
         const Text('Kategori user *', style: TextStyle(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),

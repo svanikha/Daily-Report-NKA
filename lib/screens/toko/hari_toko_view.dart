@@ -12,6 +12,7 @@ import '../../widgets/kewajiban_card.dart';
 import '../../widgets/kontribusi_kategori.dart';
 import '../../widgets/kontribusi_tipe.dart';
 import '../../widgets/pengingat_pc.dart';
+import '../../widgets/pengumuman.dart';
 import '../../widgets/reno17.dart';
 import '../../widgets/sell_out_card.dart';
 import '../../widgets/widgets.dart';
@@ -122,6 +123,8 @@ class HariTokoViewState extends State<HariTokoView> {
     return RefreshIndicator(
       onRefresh: load,
       child: ListView(padding: const EdgeInsets.fromLTRB(12, 12, 12, 32), children: [
+        // Pengumuman disematkan paling atas beranda
+        const PengumumanBanner(),
         if (libur != null)
           InfoBanner(
             'Hari ini ${libur == 'izin' ? 'IZIN' : 'OFFDAY'}: PC tidak wajib lapor.'

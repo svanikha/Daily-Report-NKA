@@ -12,6 +12,7 @@ import '../../services/session.dart';
 import '../../services/update_service.dart';
 import '../../utils.dart';
 import '../../widgets/kalender_penjualan.dart';
+import '../../widgets/pengumuman.dart';
 import '../../widgets/avatar.dart';
 import '../../widgets/kontribusi_bayar.dart';
 import '../../widgets/kontribusi_kategori.dart';
@@ -32,6 +33,7 @@ import 'kewajiban_screen.dart';
 import 'kpi_screen.dart';
 import 'offday_screen.dart';
 import 'pesan_screen.dart';
+import 'fokus_screen.dart';
 import 'pengumuman_screen.dart';
 import 'storage_screen.dart';
 import 'produk_screen.dart';
@@ -275,6 +277,8 @@ class _AtasanHomeState extends State<AtasanHome> {
     final hk = HariKerja.dari(_tanggal);
 
     final out = <Widget>[
+      // Pengumuman disematkan paling atas beranda
+      const PengumumanBanner(),
       if (_toko.length > 1)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
@@ -469,7 +473,7 @@ class _AtasanHomeState extends State<AtasanHome> {
   Widget _estimasiPc(Map<String, dynamic> c) {
     final hk = HariKerja.dari(_tanggal);
     final tg = asMap(c['target']);
-    final fokusTarget = toNum(tg['fokus_a7pro']) + toNum(tg['fokus_reno16']);
+    final fokusTarget = toNum(c['target_fokus']);
     String item(String label, num capai, num target, String Function(num) fmt) {
       final est = estimasiCapaian(capai, hk) ?? 0;
       return '$label ${fmt(est.round())}${target > 0 ? ' (${(est / target * 100).toStringAsFixed(0)}%)' : ''}';
@@ -576,7 +580,7 @@ class _AtasanHomeState extends State<AtasanHome> {
           child: ListTile(
             leading: const Icon(Icons.sell),
             title: const Text('Produk & harga'),
-            subtitle: const Text('Tambah produk HP/IoT, ubah harga, tipe fokus'),
+            subtitle: const Text('Tambah produk HP/IoT, ubah harga'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => go(const ProdukScreen()),
           ),
@@ -618,9 +622,19 @@ class _AtasanHomeState extends State<AtasanHome> {
           child: ListTile(
             leading: const Icon(Icons.campaign),
             title: const Text('Pengumuman beranda'),
-            subtitle: const Text('Tambah, ubah, sembunyikan pengumuman di atas tipe fokus'),
+            subtitle: const Text('Tambah, ubah, sembunyikan pengumuman di paling atas beranda'),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => go(const PengumumanScreen()),
+          ),
+        ),
+      if (me.isPic)
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.center_focus_strong),
+            title: const Text('Tipe fokus'),
+            subtitle: const Text('Atur tipe fokus & produknya (semua area)'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => go(const FokusScreen()),
           ),
         ),
       if (me.isPic)

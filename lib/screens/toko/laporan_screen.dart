@@ -214,7 +214,9 @@ class LaporanCard extends StatelessWidget {
                 style: TextStyle(color: _red, fontWeight: FontWeight.w600, fontSize: 12))
           else
             for (final s in penjualan)
-              _line('${s['nama']}', 'x${s['qty']}${s['cara_bayar'] != null ? ' · ${s['cara_bayar']}' : ''}', small: true),
+              _line('${s['nama']}',
+                  'x${s['qty']}${s['jenis_penjualan'] != null ? ' · ${s['jenis_penjualan']}' : ''}${s['cara_bayar'] != null ? ' · ${s['cara_bayar']}' : ''}',
+                  small: true),
         ]),
         // PENCAPAIAN BULAN INI
         _section('PENCAPAIAN ${namaBulan(tanggal).toUpperCase()}', [

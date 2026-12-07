@@ -128,8 +128,6 @@ begin
          coalesce(sum(s.qty) filter (where s.tipe = 'HP'), 0),
          coalesce(sum(s.subtotal) filter (where s.tipe = 'HP'), 0),
          coalesce(sum(s.qty) filter (where s.tipe = 'IOT' and s.harga >= 2000000), 0),
-         -- TODO(human): tentukan produk fokus mana yang dihitung di bonus KPI "unit fokus".
-         -- Sekarang: hanya HP fokus. Tambahkan 'Watch 5' di daftar bila jam Watch 5 ikut dihitung.
          coalesce(sum(s.qty) filter (where p.fokus in ('A7 Pro', 'Reno 16')), 0),
          coalesce(sum(s.qty) filter (where p.fokus = 'A7 Pro' or s.grup = 'Reno Series'), 0),
          coalesce(sum(s.qty) filter (where s.tipe = 'IOT'), 0),
