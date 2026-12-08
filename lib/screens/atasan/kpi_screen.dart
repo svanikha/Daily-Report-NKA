@@ -21,9 +21,13 @@ class _F {
 const _metrikList = [
   ('unit_hp', 'Unit all type (HP + IoT ≥ 2 jt)'),
   ('value_hp', 'Value all type (Rp)'),
-  ('unit_fokus', 'Unit A7 Pro + Reno 16'),
+  ('unit_fokus', 'Unit HP tipe fokus'),
   ('unit_a7_reno', 'Unit A7 Pro + semua Reno Series'),
   ('unit_iot', 'Unit IoT'),
+  ('unit_reno17', 'Unit Reno 17 Series (filter periode opsional)'),
+  ('unit_po', 'Unit PO Reno 17 (filter periode opsional)'),
+  ('pc_bintang', 'PC Bintang: unit Reno 17 (filter = minimal unit all type)'),
+  ('unit_mingguan', 'Weekly: unit all type per minggu (wajib capai target)'),
   ('unit_produk', 'Unit produk tertentu (isi filter nama)'),
   ('cek_limit', 'Jumlah cek limit (filter = nama leasing)'),
 ];
@@ -378,7 +382,8 @@ class _KpiScreenState extends State<KpiScreen> {
     final v = await _form(a == null ? (jenis == 'bonus' ? 'Bonus baru' : 'Denda baru') : 'Ubah ${a['nama']}', [
       const _F('nama', 'Nama', _Tipe.teks, wajib: true),
       const _F('metrik', 'Dihitung dari', _Tipe.pilihan, wajib: true, pilihan: _metrikList),
-      const _F('filter', 'Filter (nama produk / leasing)', _Tipe.teks, bantuan: 'Contoh: Air5 atau Avanto'),
+      const _F('filter', 'Filter', _Tipe.teks,
+          bantuan: 'Nama produk (Air5), leasing (Avanto), periode (2026-12-11..2026-12-22), atau minimal unit PC Bintang (40)'),
       _F('batas_min', jenis == 'bonus' ? 'Batas minimal' : 'Target minimal', _Tipe.desimal, wajib: true),
       if (jenis == 'bonus') const _F('batas_max', 'Batas maksimal', _Tipe.desimal, bantuan: 'Kosongkan jika ke atas'),
       const _F('nilai', 'Nilai (Rp)', _Tipe.angka, wajib: true),

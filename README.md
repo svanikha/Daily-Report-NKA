@@ -44,6 +44,8 @@ input Rajawali / PC offday, jadwal offday, produk & harga, target bulanan.
 29. `supabase/tahap2r.sql` → produk Watch 5 Series (fokus Watch 5), pengumuman bisa diedit MT/PIC, MT/PIC tambah & hapus akun TL/Trainer.
 30. `supabase/tahap2s.sql` → hapus semua APK lama di Supabase Storage (±138 MB), pembersihan harian menyimpan 0 APK.
 31. `supabase/tahap2t.sql` → tipe fokus diatur MT/PIC (Reno 17 & Watch 5), Reno 17 Pick up/Reguler, stok berkurang otomatis saat terjual.
+32. `supabase/tahap2u.sql` → KPI & insentif PC Desember 2026 (bonus Reno 17/PO periode khusus, PC Bintang, bonus weekly wajib target, denda standar & Palangkaraya), Kartu Target Weekly.
+    Target weekly per minggu diisi lewat `supabase/target_weekly.sql`; target bulanan Desember lewat `supabase/target_desember_2026.sql`.
 
 ## Peran
 

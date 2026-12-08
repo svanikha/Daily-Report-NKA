@@ -56,10 +56,8 @@ class _SaleFormState extends State<SaleForm> {
   bool get _isHp => widget.tipe == 'HP';
 
   /// Penjualan Reno 17 Series wajib memilih Pick up / Reguler.
-  bool get _isReno17 {
-    // TODO(human): tentukan cara mengenali produk Reno 17 Series (lihat penjelasan di chat).
-    return '${_product?['nama'] ?? ''}'.toUpperCase().contains('RENO 17');
-  }
+  /// Sama dengan server (KPI Desember): nama produk mengandung "Reno 17" / "Reno17".
+  bool get _isReno17 => RegExp(r'reno\s*17', caseSensitive: false).hasMatch('${_product?['nama'] ?? ''}');
   num get _harga => toNum(_product?['harga']);
   bool get _bukanHariIni => !isSameDay(_tanggal, wibToday());
 

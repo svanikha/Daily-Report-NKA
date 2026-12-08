@@ -15,6 +15,7 @@ import '../../widgets/pengingat_pc.dart';
 import '../../widgets/pengumuman.dart';
 import '../../widgets/reno17.dart';
 import '../../widgets/sell_out_card.dart';
+import '../../widgets/target_weekly.dart';
 import '../../widgets/widgets.dart';
 import '../pc/istirahat_card.dart';
 import 'activity_screen.dart';
@@ -152,6 +153,12 @@ class HariTokoViewState extends State<HariTokoView> {
           rev: _rev,
           bolehInput: me.isPc || me.isTl || me.isPic,
         ),
+        if (t.punyaPc)
+          TargetWeeklyCard(
+            key: ValueKey('tw-${t.storeId}-${t.tgl}-$_rev'),
+            storeId: t.storeId,
+            tanggal: t.tanggal,
+          ),
         if (t.punyaPc)
           InsentifHariCard(
             key: ValueKey('ins-${t.storeId}-${t.tgl}-$_rev'),

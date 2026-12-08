@@ -113,6 +113,7 @@ class EstimasiGajiScreen extends StatelessWidget {
     final persen = toNum(r['persen_insentif']);
     final gpu = r['gaji_persen_umr'];
     final v2 = toNum(r['versi']) >= 2;
+    final v3 = toNum(r['versi']) >= 3;
     final c = Theme.of(context).colorScheme.primary;
 
     // Tier dengan syarat value lebih tinggi yang belum tercapai: tampilkan kekurangannya
@@ -162,9 +163,15 @@ class EstimasiGajiScreen extends StatelessWidget {
                 _baris('Unit HP', '${angka(unit)} unit'),
                 _baris('Value HP', rupiah(value)),
               ],
-              _baris('A7 Pro + Reno 16', '${angka(toNum(r['unit_fokus']))} unit'),
-              _baris('A7 Pro + Reno Series', '${angka(toNum(r['unit_a7_reno']))} unit'),
+              if (v3) ...[
+                _baris('Reno 17 Series', '${angka(toNum(r['unit_reno17']))} unit'),
+                _baris('PO Reno 17', '${angka(toNum(r['unit_po']))} unit'),
+              ] else ...[
+                _baris('A7 Pro + Reno 16', '${angka(toNum(r['unit_fokus']))} unit'),
+                _baris('A7 Pro + Reno Series', '${angka(toNum(r['unit_a7_reno']))} unit'),
+              ],
               _baris('IoT', '${angka(toNum(r['unit_iot']))} unit'),
+              if (v3) _baris('Cek limit Avanto', '${angka(toNum(r['cek_avanto']))} kali'),
             ]),
           ),
         ),
@@ -196,7 +203,8 @@ class EstimasiGajiScreen extends StatelessWidget {
                     '+${rupiah(toNum(b['jumlah']))}', hijau: true),
               if (denda.isEmpty) _baris('Denda', 'Tidak ada'),
               for (final d in denda)
-                _baris('Denda: ${d['nama']} (capai ${angka(toNum(d['capai']))})', '-${rupiah(toNum(d['jumlah']))}', merah: true),
+                _baris('Denda: ${d['nama']} (capai ${angka(toNum(d['capai']))}'
+                    '${d['target'] != null ? ' dari ${angka(toNum(d['target']))}' : ''})', '-${rupiah(toNum(d['jumlah']))}', merah: true),
               const Divider(),
               _baris('ESTIMASI DITERIMA', rupiah(toNum(r['total'])), tebal: true),
             ]),
