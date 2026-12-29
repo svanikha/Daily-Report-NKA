@@ -5,6 +5,7 @@ import '../../data/nka.dart';
 import '../riwayat_fokus_screen.dart';
 import '../../services/session.dart';
 import '../../utils.dart';
+import '../../widgets/banding_penjualan.dart';
 import '../../widgets/beranda_ringkas.dart';
 import '../../widgets/estimasi_gaji.dart';
 import '../../widgets/insentif_harian.dart';
@@ -235,6 +236,12 @@ class HariTokoViewState extends State<HariTokoView> {
           storeId: t.storeId,
           tanggal: t.tanggal,
         ),
+      BandingPenjualanCard(
+        key: ValueKey('banding-${t.storeId}-${t.tgl}'),
+        storeId: t.storeId,
+        tanggal: t.tanggal,
+        rev: _rev,
+      ),
       FokusRingkas(bulan: _bulan, target: _target, hk: _hk, onTap: _bukaFokus),
       if (t.punyaPc) _insentifHari(),
       if (!sedangIstirahat && istirahat != null) istirahat,

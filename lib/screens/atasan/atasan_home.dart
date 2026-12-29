@@ -11,6 +11,7 @@ import '../../services/push_service.dart';
 import '../../services/session.dart';
 import '../../services/update_service.dart';
 import '../../utils.dart';
+import '../../widgets/banding_penjualan.dart';
 import '../../widgets/kalender_penjualan.dart';
 import '../../widgets/pengumuman.dart';
 import '../../widgets/avatar.dart';
@@ -302,6 +303,14 @@ class _AtasanHomeState extends State<AtasanHome> {
         judul: namaFilter ?? (me.isPic ? 'semua toko' : 'area ${me.area}'),
         cadangan: _progressLama(unitBulan, targetUnit, valueBulan, targetValue),
       ),
+      BandingPenjualanCard(
+        key: ValueKey('banding-$_filterStore-${ymd(_tanggal)}'),
+        rev: _rev,
+        jeda: const Duration(minutes: 5),
+        storeId: _filterStore,
+        tanggal: _tanggal,
+        judul: namaFilter ?? (me.isPic ? 'Semua toko' : 'Semua toko area ${me.area}'),
+      ),
       Reno17Card(
         key: ValueKey('r17-$_filterStore-${ymd(_tanggal)}'),
         rev: _rev,
@@ -519,6 +528,14 @@ class _AtasanHomeState extends State<AtasanHome> {
       const SectionHeader('Riwayat & data PC'),
       Card(
         child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.receipt_long),
+            title: const Text('Riwayat penjualan'),
+            subtitle: Text(me.isPic ? 'Semua toko, per bulan dan per tipe' : 'Toko area ${me.area}, per bulan dan per tipe'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => go(RiwayatPenjualanScreen(storeId: null, tanggal: wibToday())),
+          ),
+          const Divider(height: 1),
           ListTile(
             leading: const Icon(Icons.fact_check),
             title: const Text('Riwayat cek limit'),

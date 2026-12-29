@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme.dart';
 
+import '../screens/riwayat_screens.dart' show tokoCakupan;
 import '../services/session.dart';
 import '../utils.dart';
 import 'widgets.dart';
@@ -263,6 +264,8 @@ class RiwayatPenjualanScreen extends StatefulWidget {
 
 class _RiwayatPenjualanScreenState extends State<RiwayatPenjualanScreen> {
   late DateTime _bulan = DateTime(widget.tanggal.year, widget.tanggal.month, 1);
+  late int? _store = widget.storeId; // null = semua toko di cakupan
+  List<Map<String, dynamic>> _toko = [];
   bool _loading = true;
   String? _error;
   List<Map<String, dynamic>> _rows = [];
@@ -283,13 +286,14 @@ class _RiwayatPenjualanScreenState extends State<RiwayatPenjualanScreen> {
       _error = null;
     });
     try {
+      if (_toko.isEmpty && widget.storeId == null) _toko = await tokoCakupan();
       final akhir = DateTime(_bulan.year, _bulan.month + 1, 0);
       var q = Session.db
           .from('sales')
           .select('id,tanggal,tipe,grup,nama_produk,qty,subtotal,metode,cara_bayar,kategori_user,created_at,stores(nama)')
           .gte('tanggal', ymd(_bulan))
           .lte('tanggal', ymd(akhir));
-      if (widget.storeId != null) q = q.eq('store_id', widget.storeId!);
+      if (_store != null) q = q.eq('store_id', _store!);
       _rows = asList(await q.order('tanggal', ascending: false).order('created_at', ascending: false));
     } catch (e) {
       _error = errMsg(e);
@@ -336,6 +340,23 @@ class _RiwayatPenjualanScreenState extends State<RiwayatPenjualanScreen> {
             IconButton(onPressed: bisaMaju ? () => _geser(1) : null, icon: const Icon(Icons.chevron_right)),
           ]),
         ),
+        if (_toko.length > 1)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+            child: DropdownButtonFormField<int?>(
+              initialValue: _store,
+              isExpanded: true,
+              decoration: const InputDecoration(labelText: 'Toko', prefixIcon: Icon(Icons.store), isDense: true),
+              items: [
+                const DropdownMenuItem<int?>(value: null, child: Text('Semua toko')),
+                for (final t in _toko) DropdownMenuItem<int?>(value: toNum(t['id']).toInt(), child: Text('${t['nama']}')),
+              ],
+              onChanged: (v) {
+                _store = v;
+                _load();
+              },
+            ),
+          ),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -438,7 +459,7 @@ class _RiwayatPenjualanScreenState extends State<RiwayatPenjualanScreen> {
                       child: Text(
                         [
                           if (namaVarian('${r['nama_produk']}').isNotEmpty) namaVarian('${r['nama_produk']}'),
-                          if (widget.storeId == null) '${asMap(r['stores'])['nama'] ?? ''}',
+                          if (_store == null) '${asMap(r['stores'])['nama'] ?? ''}',
                           if (r['kategori_user'] != null) '${r['kategori_user']}',
                           if (r['cara_bayar'] != null) '${r['cara_bayar']}',
                         ].join(' · '),

@@ -146,6 +146,7 @@ lib/
   services/    session (peran & titik GPS), notifikasi, foto, lokasi, update
   widgets/     komponen UI bersama; beranda_ringkas.dart = kartu beranda & daftar tugas laporan
   screens/toko/hari_toko_view.dart   tampilan toko 4 menu (Beranda, Laporan, Penjualan, Pendapatan)
+  widgets/banding_penjualan.dart     grafik bulan ini vs bulan lalu & tipe naik/turun (beranda atasan dan toko)
   screens/
     login_screen.dart, session_gate.dart
     home_tahap0.dart   beranda sementara Tahap 0
