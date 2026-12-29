@@ -53,10 +53,10 @@ class _PengumumanBannerState extends State<PengumumanBanner> {
         for (final p in _list)
           Container(
             width: double.infinity,
-            margin: const EdgeInsets.only(bottom: 6),
+            margin: const EdgeInsets.fromLTRB(4, 0, 4, 6),
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(10),
+              borderRadius: BorderRadius.circular(14),
               gradient: LinearGradient(colors: [c, Color.lerp(c, const Color(0xFFFF8F00), 0.55)!]),
             ),
             child: Row(children: [

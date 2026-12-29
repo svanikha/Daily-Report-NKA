@@ -144,7 +144,8 @@ Erafone Rajawali (Palangkaraya) tidak punya PC; penjualannya diinput TL Palangka
 lib/
   main.dart, config.dart, utils.dart, theme.dart
   services/    session (peran & titik GPS), notifikasi, foto, lokasi, update
-  widgets/     komponen UI bersama
+  widgets/     komponen UI bersama; beranda_ringkas.dart = kartu beranda & daftar tugas laporan
+  screens/toko/hari_toko_view.dart   tampilan toko 4 menu (Beranda, Laporan, Penjualan, Pendapatan)
   screens/
     login_screen.dart, session_gate.dart
     home_tahap0.dart   beranda sementara Tahap 0

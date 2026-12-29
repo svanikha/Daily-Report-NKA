@@ -9,6 +9,7 @@ import '../../widgets/photo_widgets.dart';
 import '../../widgets/widgets.dart';
 import '../../widgets/kewajiban_card.dart';
 import '../riwayat_screens.dart';
+import '../../theme.dart';
 
 /// Activity toko pada satu tanggal: report sosmed (dengan screenshot) dan cek limit leasing
 /// (dengan selfie bersama sales leasing). Sama dengan modul Activity di Daily Report OS.
@@ -186,7 +187,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
     return Card(
       margin: const EdgeInsets.only(bottom: 6),
       child: ListTile(
-        leading: Icon(ok ? Icons.check_circle : Icons.cancel, color: ok ? Colors.green.shade700 : Colors.red.shade700),
+        leading: Icon(ok ? Icons.check_circle : Icons.cancel, color: ok ? warnaBaik : warnaBuruk),
         title: Text('${r['leasing']}'),
         subtitle: Text(ok ? 'Approve · limit ${rupiah(toNum(r['limit_disetujui']))}' : 'Reject'),
         onTap: () => _lihatFoto(r, 'Selfie $judul'),

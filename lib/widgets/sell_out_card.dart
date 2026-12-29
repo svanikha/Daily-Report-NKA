@@ -186,7 +186,7 @@ class _Metrik extends StatelessWidget {
     final adaTarget = target > 0;
     final p = adaTarget ? capai / target * 100 : 0.0;
     final aman = p >= hk.timegone;
-    final c = !adaTarget ? Colors.blueGrey : (aman ? Colors.green.shade700 : Colors.red.shade700);
+    final c = !adaTarget ? Colors.blueGrey : (aman ? warnaBaik : warnaBuruk);
 
     String bawah;
     Color warnaBawah;
@@ -195,14 +195,14 @@ class _Metrik extends StatelessWidget {
       warnaBawah = abu600;
     } else if (capai >= target) {
       bawah = 'Target tercapai ✓';
-      warnaBawah = Colors.green.shade700;
+      warnaBawah = warnaBaik;
     } else if (hk.sisaHariKerja <= 0) {
       bawah = 'Kurang ${fmt(target - capai)}';
-      warnaBawah = Colors.red.shade700;
+      warnaBawah = warnaBuruk;
     } else {
       final ph = hk.perHari(target, capai);
       bawah = 'Perlu ${fmt(ph.ceil())}/hari';
-      warnaBawah = aman ? Colors.green.shade700 : Colors.red.shade700;
+      warnaBawah = aman ? warnaBaik : warnaBuruk;
     }
 
     final kotak = _kotak(c, adaTarget, p, bawah, warnaBawah);
@@ -232,7 +232,7 @@ class _Metrik extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
               decoration: BoxDecoration(color: c, borderRadius: BorderRadius.circular(8)),
               child: Text('${p.toStringAsFixed(0)}%',
-                  style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+                  style: TextStyle(color: diAtasStatus, fontSize: 11, fontWeight: FontWeight.bold)),
             ),
         ]),
         const SizedBox(height: 4),
@@ -260,7 +260,7 @@ class _Metrik extends StatelessWidget {
             style: TextStyle(
               fontSize: 11,
               fontWeight: FontWeight.w700,
-              color: !adaTarget ? Colors.blueGrey.shade700 : (est >= target ? Colors.green.shade700 : Colors.orange.shade800),
+              color: !adaTarget ? Colors.blueGrey.shade700 : (est >= target ? warnaBaik : warnaWaspada),
             ),
           ),
         Text(bawah, style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: warnaBawah)),

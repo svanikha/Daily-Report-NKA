@@ -18,7 +18,7 @@ class KewajibanCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final h = hitungKewajiban(rows);
     final lengkap = h.penuh == h.total;
-    final c = lengkap ? Colors.green.shade700 : Colors.orange.shade800;
+    final c = lengkap ? warnaBaik : warnaWaspada;
     return Card(
       color: c.withValues(alpha: 0.06),
       child: Padding(
@@ -41,7 +41,7 @@ class KewajibanCard extends StatelessWidget {
     final capai = toNum(r['capai']);
     final target = toNum(r['target']);
     final ok = capai >= target;
-    final c = ok ? Colors.green.shade700 : Colors.red.shade700;
+    final c = ok ? warnaBaik : warnaBuruk;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

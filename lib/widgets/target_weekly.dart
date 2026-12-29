@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/session.dart';
 import '../utils.dart';
 import 'widgets.dart';
+import '../theme.dart';
 
 /// Kartu Target Weekly: unit All Type minggu berjalan vs target minggu itu, estimasi akhir minggu,
 /// keterangan bonus weekly, dan ringkasan M1-M4. Bonus weekly hanya didapat jika target minggu tercapai.
@@ -72,7 +73,7 @@ class _TargetWeeklyCardState extends State<TargetWeeklyCard> {
     final kurang = target == null ? 0 : (target - unit).clamp(0, target);
     final perHari = kurang <= 0 ? 0 : (kurang / sisaHari).ceil();
     final cs = Theme.of(context).colorScheme;
-    final hijau = Colors.green.shade700;
+    final hijau = warnaBaik;
     final warna = tercapai ? hijau : cs.primary;
 
     final String ket;
@@ -102,7 +103,7 @@ class _TargetWeeklyCardState extends State<TargetWeeklyCard> {
                   style: const TextStyle(fontWeight: FontWeight.bold)),
             ),
             if (target != null)
-              Pill(tercapai ? 'TERCAPAI' : 'Kurang ${angka(kurang)} unit', color: tercapai ? hijau : Colors.orange.shade800),
+              Pill(tercapai ? 'TERCAPAI' : 'Kurang ${angka(kurang)} unit', color: tercapai ? hijau : warnaWaspada),
           ]),
           const SizedBox(height: 8),
           Row(crossAxisAlignment: CrossAxisAlignment.end, children: [

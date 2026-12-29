@@ -191,8 +191,8 @@ class _RiwayatCekLimitScreenState extends State<RiwayatCekLimitScreen> {
                             child: Column(children: [
                               Row(children: [
                                 Expanded(child: _kpi('Pengajuan', '${list.length}')),
-                                Expanded(child: _kpi('Approve', '$approve', c: Colors.green.shade700)),
-                                Expanded(child: _kpi('Reject', '${list.length - approve}', c: Colors.red.shade700)),
+                                Expanded(child: _kpi('Approve', '$approve', c: warnaBaik)),
+                                Expanded(child: _kpi('Reject', '${list.length - approve}', c: warnaBuruk)),
                               ]),
                               if (_leasing == 'Semua' && _rows.isNotEmpty) ...[
                                 const Divider(height: 18),
@@ -224,15 +224,15 @@ class _RiwayatCekLimitScreenState extends State<RiwayatCekLimitScreen> {
       child: Row(children: [
         Expanded(child: Text(l, style: const TextStyle(fontWeight: FontWeight.w600))),
         Text('${rows.length}x · ', style: const TextStyle(fontSize: 12)),
-        Text('$ok approve', style: TextStyle(fontSize: 12, color: Colors.green.shade700)),
-        Text(' · ${rows.length - ok} reject', style: TextStyle(fontSize: 12, color: Colors.red.shade700)),
+        Text('$ok approve', style: TextStyle(fontSize: 12, color: warnaBaik)),
+        Text(' · ${rows.length - ok} reject', style: TextStyle(fontSize: 12, color: warnaBuruk)),
       ]),
     );
   }
 
   Widget _item(Map<String, dynamic> r) {
     final ok = r['hasil'] == 'Approve';
-    final c = ok ? Colors.green.shade700 : Colors.red.shade700;
+    final c = ok ? warnaBaik : warnaBuruk;
     final foto = _foto['${r['id']}'] ?? const <Map<String, dynamic>>[];
     final jam = r['created_at'] == null ? '' : jamMenit(parseWib('${r['created_at']}'));
     return Card(
@@ -387,13 +387,13 @@ class _RiwayatIstirahatScreenState extends State<RiwayatIstirahatScreen> {
     final Color c;
     if (selesai == null) {
       status = 'Belum kembali';
-      c = Colors.red.shade700;
+      c = warnaBuruk;
     } else if (telat > 0) {
       status = 'Telat $telat mnt';
-      c = Colors.red.shade700;
+      c = warnaBuruk;
     } else {
       status = 'Tepat waktu';
-      c = Colors.green.shade700;
+      c = warnaBaik;
     }
     return Card(
       margin: const EdgeInsets.only(bottom: 6),

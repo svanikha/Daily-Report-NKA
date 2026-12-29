@@ -7,6 +7,7 @@ import '../../widgets/pengingat_pc.dart';
 import '../../widgets/widgets.dart';
 import '../riwayat_screens.dart';
 import '../toko/hari_toko_view.dart';
+import '../../theme.dart';
 
 /// Detail satu toko untuk TL / Trainer / PIC: sama dengan beranda PC, tanggal bisa dipilih.
 class TokoDetailScreen extends StatefulWidget {
@@ -114,8 +115,8 @@ class _TokoDetailScreenState extends State<TokoDetailScreen> {
               PopupMenuItem(
                 value: 'reset',
                 child: ListTile(
-                  leading: Icon(Icons.restart_alt, color: Colors.red.shade700),
-                  title: Text('Reset laporan tanggal ini', style: TextStyle(color: Colors.red.shade700)),
+                  leading: Icon(Icons.restart_alt, color: warnaBuruk),
+                  title: Text('Reset laporan tanggal ini', style: TextStyle(color: warnaBuruk)),
                 ),
               ),
             ],

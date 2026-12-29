@@ -4,6 +4,7 @@ import '../services/presence_service.dart';
 import '../services/session.dart';
 import '../utils.dart';
 import 'widgets.dart';
+import '../theme.dart';
 
 String _jam(DateTime d) => '${d.hour.toString().padLeft(2, '0')}.${d.minute.toString().padLeft(2, '0')}';
 
@@ -58,7 +59,7 @@ class StatusOnlineRow extends StatelessWidget {
       Flexible(
         child: Text(
           teksStatus(status),
-          style: TextStyle(fontSize: 11, color: status.online ? Colors.green.shade800 : Colors.red.shade700),
+          style: TextStyle(fontSize: 11, color: status.online ? Colors.green.shade800 : warnaBuruk),
           overflow: TextOverflow.ellipsis,
         ),
       ),

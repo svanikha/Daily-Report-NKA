@@ -116,7 +116,7 @@ class _KalenderPenjualanState extends State<KalenderPenjualan> {
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Wrap(alignment: WrapAlignment.center, spacing: 6, runSpacing: 4, children: [
-                Pill('NOSELL $nosell hari', color: nosell > 0 ? Colors.red.shade700 : Colors.green.shade700),
+                Pill('NOSELL $nosell hari', color: nosell > 0 ? warnaBuruk : warnaBaik),
                 if (off > 0) Pill('Offday $off hari', color: Colors.teal),
               ]),
             ),

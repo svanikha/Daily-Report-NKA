@@ -9,6 +9,7 @@ import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/widgets.dart';
 import '../riwayat_screens.dart';
+import '../../theme.dart';
 
 /// Tarik data activity PC ke Excel (TL / Trainer / PIC): pilih rentang tanggal & toko.
 /// Sheet: Ringkasan harian (sell out HP, value, tipe fokus, IoT, stok, MS Allbrand, cek limit, Avanto),
@@ -261,7 +262,7 @@ class _ExportScreenState extends State<ExportScreen> {
         ),
         if (_hasil != null) ...[
           const SizedBox(height: 16),
-          InfoBanner('File dibuat: $_hasil', icon: Icons.check_circle, color: Colors.green.shade700),
+          InfoBanner('File dibuat: $_hasil', icon: Icons.check_circle, color: warnaBaik),
         ],
       ]),
     );

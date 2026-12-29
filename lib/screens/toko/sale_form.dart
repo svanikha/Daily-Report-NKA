@@ -5,6 +5,7 @@ import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/pickers.dart';
 import '../../widgets/widgets.dart';
+import '../../theme.dart';
 
 /// Input penjualan OPPO untuk satu toko. Dipakai PC (tokonya) dan TL (toko di areanya).
 /// Harga diambil dari master produk (dijaga juga di server).
@@ -176,7 +177,7 @@ class _SaleFormState extends State<SaleForm> {
         if (_bukanHariIni) ...[
           const SizedBox(height: 4),
           Text('Bukan hari ini: penjualan dicatat untuk tanggal yang dipilih.',
-              style: t.bodySmall?.copyWith(color: Colors.orange.shade800)),
+              style: t.bodySmall?.copyWith(color: warnaWaspada)),
         ],
         const SizedBox(height: 12),
         InkWell(

@@ -101,7 +101,7 @@ class _StorageScreenState extends State<StorageScreen> {
     final kuota = toNum(r['kuota']);
     final p = kuota > 0 ? total / kuota * 100 : 0.0;
     final batas = toNum(r['batas_persen']);
-    final c = p >= batas ? Colors.red.shade700 : (p >= batas - 20 ? Colors.orange.shade800 : Colors.green.shade700);
+    final c = p >= batas ? warnaBuruk : (p >= batas - 20 ? warnaWaspada : warnaBaik);
     final perBucket = asMap(r['per_bucket']);
     final log = asList(r['log']);
     return ListView(padding: const EdgeInsets.all(12), children: [

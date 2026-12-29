@@ -9,6 +9,7 @@ import '../services/push_service.dart';
 import '../services/session.dart';
 import '../utils.dart';
 import '../widgets/widgets.dart';
+import '../theme.dart';
 
 const _paket = 'com.oppobigsampit.daily_report_nka';
 
@@ -185,7 +186,7 @@ class _IzinNotifScreenState extends State<IzinNotifScreen> with WidgetsBindingOb
                     : 'Agar notifikasi tampil di layar kunci, spanduk atas, dan bilah notifikasi walau aplikasi '
                         'ditutup, aktifkan semua langkah di bawah.',
                 icon: s.lengkap ? Icons.verified : Icons.notifications_active,
-                color: s.lengkap ? Colors.green.shade700 : Colors.orange.shade800,
+                color: s.lengkap ? warnaBaik : warnaWaspada,
               ),
               _langkah(
                 1,
@@ -268,7 +269,7 @@ class _IzinNotifScreenState extends State<IzinNotifScreen> with WidgetsBindingOb
   /// Diagnosa pendaftaran push: Firebase siap, token HP, dan pesan error asli (bisa disalin).
   Widget _diagnosa() {
     final ok = PushService.terdaftar;
-    final c = ok ? Colors.green.shade700 : Colors.red.shade700;
+    final c = ok ? warnaBaik : warnaBuruk;
     final teks = [
       'Firebase: ${PushService.siap ? 'siap' : 'TIDAK SIAP'} (project ${FirebaseConfig.projectId.isEmpty ? '-' : FirebaseConfig.projectId}, '
           'sender ${FirebaseConfig.messagingSenderId.isEmpty ? '-' : FirebaseConfig.messagingSenderId})',
@@ -304,7 +305,7 @@ class _IzinNotifScreenState extends State<IzinNotifScreen> with WidgetsBindingOb
 
   Widget _langkah(int no, String judul, String ket, bool? ok, String tombol, Future<void> Function() aksi,
       {Widget? tambahan}) {
-    final c = ok == null ? Colors.blueGrey : (ok ? Colors.green.shade700 : Colors.red.shade700);
+    final c = ok == null ? Colors.blueGrey : (ok ? warnaBaik : warnaBuruk);
     return Card(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),

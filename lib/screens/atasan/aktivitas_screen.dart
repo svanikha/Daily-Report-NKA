@@ -6,6 +6,7 @@ import '../../services/session.dart';
 import '../../utils.dart';
 import '../../widgets/widgets.dart';
 import 'toko_detail_screen.dart';
+import '../../theme.dart';
 
 /// (ikon, warna, kelompok filter) per jenis aktivitas.
 const _jenisInfo = {
@@ -226,7 +227,7 @@ class _AktivitasScreenState extends State<AktivitasScreen> {
       background: Container(
         alignment: Alignment.centerRight,
         padding: const EdgeInsets.only(right: 20),
-        color: Colors.red.shade700,
+        color: warnaBuruk,
         child: const Icon(Icons.delete, color: Colors.white),
       ),
       onDismissed: (_) => _hapus(['${r['id']}']),
@@ -246,7 +247,7 @@ class _AktivitasScreenState extends State<AktivitasScreen> {
         trailing: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
           Text(isSameDay(dateOnly(waktu), today) ? jamMenit(waktu) : '${tglPendek(waktu)}\n${jamMenit(waktu)}',
               textAlign: TextAlign.end, style: Theme.of(context).textTheme.bodySmall),
-          if (baru) Padding(padding: const EdgeInsets.only(top: 4), child: Pill('Baru', color: Colors.red.shade700)),
+          if (baru) Padding(padding: const EdgeInsets.only(top: 4), child: Pill('Baru', color: warnaBuruk)),
         ]),
       ),
     );

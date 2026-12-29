@@ -221,7 +221,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
                           : 'Terkirim $selesai/${_items.length} kategori',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        color: selesai == _items.length ? Colors.green.shade700 : Colors.orange.shade800,
+                        color: selesai == _items.length ? warnaBaik : warnaWaspada,
                       ),
                     ),
                   ),
@@ -251,7 +251,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
     final lama = _fotoLama[id] ?? const <Map<String, dynamic>>[];
     final baru = _fotoBaru[id] ?? const <PickedPhoto>[];
     final sudah = lama.isNotEmpty;
-    final c = sudah ? Colors.green.shade700 : (baru.isNotEmpty ? Colors.blue.shade700 : abu600);
+    final c = sudah ? warnaBaik : (baru.isNotEmpty ? Colors.blue.shade700 : abu600);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
@@ -270,7 +270,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
               IconButton(
                 tooltip: 'Hapus kategori ini (salah)',
                 onPressed: _saving ? null : () => _hapus(i),
-                icon: Icon(Icons.delete_outline, color: Colors.red.shade700),
+                icon: Icon(Icons.delete_outline, color: warnaBuruk),
               ),
           ]),
           const SizedBox(height: 4),
@@ -294,7 +294,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
               toko: t.toko,
             )
           else if (!sudah)
-            Text('Belum ada foto', style: TextStyle(color: Colors.red.shade700, fontWeight: FontWeight.w600)),
+            Text('Belum ada foto', style: TextStyle(color: warnaBuruk, fontWeight: FontWeight.w600)),
         ]),
       ),
     );

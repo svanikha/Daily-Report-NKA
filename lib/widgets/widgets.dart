@@ -43,9 +43,9 @@ Future<bool> confirmDialog(BuildContext context, String title, String message, {
 }
 
 Color pctColor(double p) {
-  if (p >= 100) return Colors.green.shade700;
-  if (p >= 70) return Colors.orange.shade800;
-  return Colors.red.shade700;
+  if (p >= 100) return warnaBaik;
+  if (p >= 70) return warnaWaspada;
+  return warnaBuruk;
 }
 
 Color statusColor(String? s) {
@@ -53,9 +53,9 @@ Color statusColor(String? s) {
     case 'Asking':
       return Colors.blue.shade700;
     case 'Probing':
-      return Colors.orange.shade800;
+      return warnaWaspada;
     case 'Closing':
-      return Colors.green.shade700;
+      return warnaBaik;
     default:
       return abu700;
   }
@@ -195,7 +195,7 @@ class SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 16, bottom: 6),
+      padding: const EdgeInsets.fromLTRB(4, 16, 4, 6),
       child: Row(children: [
         Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold))),
         if (trailing != null) trailing!,
@@ -253,9 +253,9 @@ class InfoBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: 8),
-      padding: const EdgeInsets.all(10),
-      decoration: BoxDecoration(color: color.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(8)),
+      margin: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(color: Color.alphaBlend(color.withValues(alpha: 0.12), Theme.of(context).cardTheme.color ?? Colors.white), borderRadius: BorderRadius.circular(14)),
       child: Row(children: [
         Icon(icon, color: color, size: 20),
         const SizedBox(width: 8),

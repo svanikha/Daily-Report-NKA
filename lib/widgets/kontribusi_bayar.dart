@@ -117,7 +117,7 @@ class _KontribusiBayarState extends State<KontribusiBayar> {
           else if (total <= 0)
             const Padding(padding: EdgeInsets.all(8), child: Text('Belum ada penjualan bulan ini', textAlign: TextAlign.center))
           else ...[
-            _bar('Cash', cash, total, Colors.green.shade700),
+            _bar('Cash', cash, total, warnaBaik),
             for (final e in perCash.entries) _sub(e.key == '-' ? 'Tanpa detail' : e.key, e.value, total),
             _bar('Kredit', kredit, total, Colors.indigo),
             for (final e in leasing) _sub(e.key, e.value, total, dariKredit: kredit),

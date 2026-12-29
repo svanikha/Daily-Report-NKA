@@ -193,7 +193,7 @@ class _StokScreenState extends State<StokScreen> {
                     InfoBanner(
                       'Stok sudah diisi pukul ${jamMenit(_waktuInput!)} WIB. Bisa diupdate lagi kapan saja hari ini.',
                       icon: Icons.check_circle,
-                      color: Colors.green.shade700,
+                      color: warnaBaik,
                     )
                   else
                     InfoBanner(
@@ -203,7 +203,7 @@ class _StokScreenState extends State<StokScreen> {
                     ),
                   if (kosongFokus.isNotEmpty)
                     InfoBanner('Stok kosong tipe fokus: ${kosongFokus.join(', ')}',
-                        icon: Icons.report_gmailerrorred, color: Colors.red.shade700),
+                        icon: Icons.report_gmailerrorred, color: warnaBuruk),
                   TextField(
                     decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Cari produk...', isDense: true),
                     onChanged: (v) => setState(() => _q = v.trim()),
@@ -241,11 +241,11 @@ class _StokScreenState extends State<StokScreen> {
                 ? 'Stok hari ini belum diupdate.'
                 : 'Stok hari ini belum diupdate. Angka di bawah = stok terakhir ${tgl(parseDate(_sumberAwal!))} dikurangi penjualan sesudahnya.'),
         icon: _waktuInput != null ? Icons.check_circle : Icons.schedule,
-        color: _waktuInput != null ? Colors.green.shade700 : Colors.orange.shade800,
+        color: _waktuInput != null ? warnaBaik : warnaWaspada,
       ),
       if (kosongFokus.isNotEmpty)
         InfoBanner('Stok kosong tipe fokus: ${kosongFokus.join(', ')}',
-            icon: Icons.report_gmailerrorred, color: Colors.red.shade700),
+            icon: Icons.report_gmailerrorred, color: warnaBuruk),
       Card(
         child: Padding(
           padding: const EdgeInsets.all(12),
@@ -292,9 +292,9 @@ class _StokScreenState extends State<StokScreen> {
             _cell(j == 0 ? e.key : '', const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600)),
             _cell(
               '${varian.isEmpty ? (hp ? '-' : '') : varian}${fokus ? '  ★' : ''}',
-              TextStyle(fontSize: 12, color: fokus ? Colors.orange.shade800 : null),
+              TextStyle(fontSize: 12, color: fokus ? warnaWaspada : null),
             ),
-            _cell('$q', TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: q == 0 ? Colors.red.shade700 : null),
+            _cell('$q', TextStyle(fontSize: 13, fontWeight: FontWeight.bold, color: q == 0 ? warnaBuruk : null),
                 kanan: true),
           ],
         ));
@@ -358,7 +358,7 @@ class _StokScreenState extends State<StokScreen> {
               Text('${p['nama']}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13)),
               if (fokus)
                 Text('Tipe fokus ${p['fokus']}${nol ? ' · KOSONG' : ''}',
-                    style: TextStyle(fontSize: 11, color: nol ? Colors.red.shade700 : Colors.green.shade700)),
+                    style: TextStyle(fontSize: 11, color: nol ? warnaBuruk : warnaBaik)),
             ]),
           ),
           IconButton(onPressed: boleh ? () => _step(id, -1) : null, icon: const Icon(Icons.remove_circle_outline)),

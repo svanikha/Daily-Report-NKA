@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../config.dart';
 import 'session.dart';
+import '../theme.dart';
 
 /// Update otomatis di dalam aplikasi.
 ///
@@ -190,7 +191,7 @@ class _UpdateDialogState extends State<_UpdateDialog> {
           ],
           const SizedBox(height: 16),
           if (_error != null)
-            Text(_error!, style: TextStyle(color: Colors.red.shade700))
+            Text(_error!, style: TextStyle(color: warnaBuruk))
           else if (_memasang)
             const Text('Unduhan selesai. Ketuk "Perbarui" / "Install" pada layar Android. '
                 'Data dan login tetap aman.')

@@ -387,11 +387,11 @@ class _AtasanHomeState extends State<AtasanHome> {
 
     Widget laporanPill;
     if (lap != null) {
-      laporanPill = Pill('Lapor ${jamMenit(lap)}', color: Colors.green.shade700);
+      laporanPill = Pill('Lapor ${jamMenit(lap)}', color: warnaBaik);
     } else if (libur != null) {
       laporanPill = Pill(libur == 'izin' ? 'Izin' : 'Offday', color: Colors.teal);
     } else if (lewatBatas) {
-      laporanPill = Pill('Tidak lapor', color: Colors.red.shade700);
+      laporanPill = Pill('Tidak lapor', color: warnaBuruk);
     } else {
       laporanPill = Pill('Belum lapor', color: abu700);
     }
@@ -496,7 +496,7 @@ class _AtasanHomeState extends State<AtasanHome> {
   }
 
   Widget _chip(String text, bool ok, {bool warn = false}) =>
-      Pill(text, color: !ok ? abu600 : (warn ? Colors.orange.shade800 : Colors.green.shade700));
+      Pill(text, color: !ok ? abu600 : (warn ? warnaWaspada : warnaBaik));
 
   Widget _istirahatChip(Map<String, dynamic> b) {
     final mulai = parseWib('${b['mulai']}');
@@ -504,11 +504,11 @@ class _AtasanHomeState extends State<AtasanHome> {
     if (b['selesai'] == null) {
       final lewat = wibNow().difference(mulai).inMinutes - durasi;
       return Pill(lewat > 0 ? 'Istirahat telat $lewat mnt' : 'Istirahat sejak ${jamMenit(mulai)}',
-          color: lewat > 0 ? Colors.red.shade700 : Colors.amber.shade900);
+          color: lewat > 0 ? warnaBuruk : Colors.amber.shade900);
     }
     final telat = toNum(b['terlambat_menit']).toInt();
     return Pill(telat > 0 ? 'Istirahat telat $telat mnt' : 'Istirahat OK',
-        color: telat > 0 ? Colors.red.shade700 : Colors.green.shade700);
+        color: telat > 0 ? warnaBuruk : warnaBaik);
   }
 
   // ------------------------------------------------------------------

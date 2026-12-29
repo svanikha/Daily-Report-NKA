@@ -488,13 +488,13 @@ class _MsAllbrandScreenState extends State<MsAllbrandScreen> {
     final s = Theme.of(context).textTheme.bodySmall;
     if (_saving) return Text('Menyimpan…', style: s);
     if (_saveError != null) {
-      return Text('Gagal menyimpan: $_saveError', style: s?.copyWith(color: Colors.red.shade700));
+      return Text('Gagal menyimpan: $_saveError', style: s?.copyWith(color: warnaBuruk));
     }
     if (_dirty) return Text('Perubahan belum tersimpan…', style: s);
     final w = _terisi[_key];
     if (w != null) {
       return Text('Tgl ${_tgl.day} tersimpan · terakhir ${tglPendek(w)} ${jamMenit(w)} WIB',
-          style: s?.copyWith(color: Colors.green.shade700));
+          style: s?.copyWith(color: warnaBaik));
     }
     if (_terisi.containsKey(_key)) return Text('Tgl ${_tgl.day} sudah diisi', style: s);
     return Text('Tgl ${_tgl.day} belum diisi', style: s);

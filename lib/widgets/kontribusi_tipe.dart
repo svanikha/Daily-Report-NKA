@@ -220,7 +220,7 @@ class _KontribusiTipeState extends State<KontribusiTipe> {
           if (hari > 0)
             Padding(
               padding: const EdgeInsets.only(right: 6),
-              child: Text('+${angka(hari)} hari ini', style: TextStyle(fontSize: 11, color: Colors.green.shade700)),
+              child: Text('+${angka(hari)} hari ini', style: TextStyle(fontSize: 11, color: warnaBaik)),
             ),
           Text(angka(unit), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
           SizedBox(

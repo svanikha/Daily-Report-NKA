@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 
 import '../services/foto_cache.dart';
 import '../services/photo_service.dart';
 import 'widgets.dart';
+import '../theme.dart';
 
 /// Kolom pilih foto bukti (kamera atau galeri).
 class PhotoPickerField extends StatelessWidget {
@@ -114,7 +116,7 @@ Future<void> showRejected(BuildContext context, String message) => showDialog<vo
 /// Pill tanda foto (Di luar toko, Lokasi tidak tersedia, Jam HP tidak sesuai).
 List<Widget> photoFlagPills(dynamic flags) => [
       for (final f in (flags is List ? flags : const []))
-        Pill(flagLabel['$f'] ?? '$f', color: Colors.red.shade700),
+        Pill(flagLabel['$f'] ?? '$f', color: warnaBuruk),
     ];
 
 /// Halaman untuk melihat foto bukti dari storage.
@@ -136,6 +138,8 @@ class _PhotoViewerPageState extends State<PhotoViewerPage> {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         title: Text('${widget.title} (${_index + 1}/${widget.photos.length})'),
       ),
       body: PageView.builder(

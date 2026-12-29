@@ -247,7 +247,7 @@ class _KewajibanScreenState extends State<KewajibanScreen> {
                   v > 0 ? 'Wajib $v $satuan/hari' : 'Tidak wajib',
                   if (jenis != null) umum ? 'semua area' : 'khusus area ini',
                 ].join(' · '),
-                style: TextStyle(fontSize: 11.5, color: v > 0 ? Colors.green.shade700 : abu600),
+                style: TextStyle(fontSize: 11.5, color: v > 0 ? warnaBaik : abu600),
               ),
             ]),
           ),

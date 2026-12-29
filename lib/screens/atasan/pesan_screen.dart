@@ -114,8 +114,8 @@ class _PesanKontakScreenState extends State<PesanKontakScreen> {
                 PopupMenuItem(
                   value: 'hapus',
                   child: ListTile(
-                    leading: Icon(Icons.delete_forever, color: Colors.red.shade700),
-                    title: Text('Hapus semua riwayat chat', style: TextStyle(color: Colors.red.shade700)),
+                    leading: Icon(Icons.delete_forever, color: warnaBuruk),
+                    title: Text('Hapus semua riwayat chat', style: TextStyle(color: warnaBuruk)),
                   ),
                 ),
               ],
@@ -173,7 +173,7 @@ class _PesanKontakScreenState extends State<PesanKontakScreen> {
           Text(StatusOnline.dari(k, parseWib).online ? 'Online' : 'Offline',
               style: TextStyle(
                   fontSize: 11,
-                  color: StatusOnline.dari(k, parseWib).online ? Colors.green.shade700 : Colors.red.shade700)),
+                  color: StatusOnline.dari(k, parseWib).online ? warnaBaik : warnaBuruk)),
         ]),
         subtitle: Text(
           k['terakhir'] != null
@@ -188,8 +188,8 @@ class _PesanKontakScreenState extends State<PesanKontakScreen> {
             Container(
               margin: const EdgeInsets.only(top: 4),
               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-              decoration: BoxDecoration(color: Colors.red.shade700, borderRadius: BorderRadius.circular(10)),
-              child: Text('$belum', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
+              decoration: BoxDecoration(color: warnaBuruk, borderRadius: BorderRadius.circular(10)),
+              child: Text('$belum', style: TextStyle(color: diAtasStatus, fontSize: 11, fontWeight: FontWeight.bold)),
             ),
         ]),
       ),
@@ -339,8 +339,8 @@ class _PesanChatScreenState extends State<PesanChatScreen> {
                 PopupMenuItem(
                   value: 'hapus',
                   child: ListTile(
-                    leading: Icon(Icons.delete_outline, color: Colors.red.shade700),
-                    title: Text('Hapus percakapan ini', style: TextStyle(color: Colors.red.shade700)),
+                    leading: Icon(Icons.delete_outline, color: warnaBuruk),
+                    title: Text('Hapus percakapan ini', style: TextStyle(color: warnaBuruk)),
                   ),
                 ),
               ],

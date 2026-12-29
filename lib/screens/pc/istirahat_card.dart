@@ -157,7 +157,7 @@ class _IstirahatCardState extends State<IstirahatCard> {
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.timer, color: lewat ? Colors.red.shade700 : Colors.amber.shade900),
+              Icon(Icons.timer, color: lewat ? warnaBuruk : Colors.amber.shade900),
               const SizedBox(width: 8),
               Expanded(
                 child: Text('Sedang istirahat $label', style: t.titleMedium?.copyWith(fontWeight: FontWeight.bold)),
@@ -167,7 +167,7 @@ class _IstirahatCardState extends State<IstirahatCard> {
             Text('Mulai ${jamMenit(mulai)} · batas kembali ${jamMenit(batas)}'),
             Text(
               lewat ? 'TERLAMBAT ${-sisa} menit' : 'Sisa $sisa menit',
-              style: TextStyle(fontWeight: FontWeight.bold, color: lewat ? Colors.red.shade700 : teks87),
+              style: TextStyle(fontWeight: FontWeight.bold, color: lewat ? warnaBuruk : teks87),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -185,7 +185,7 @@ class _IstirahatCardState extends State<IstirahatCard> {
     final telat = toNum(b!['terlambat_menit']).toInt();
     return Card(
       child: ListTile(
-        leading: Icon(Icons.free_breakfast, color: telat > 0 ? Colors.red.shade700 : Colors.green.shade700),
+        leading: Icon(Icons.free_breakfast, color: telat > 0 ? warnaBuruk : warnaBaik),
         title: Text('Istirahat $label: ${jamMenit(mulai)} - ${jamMenit(selesai)}'),
         subtitle: Text(telat > 0 ? 'Terlambat $telat menit' : 'Tepat waktu'),
       ),

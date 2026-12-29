@@ -55,8 +55,8 @@ Future<void> gantiFotoProfil(BuildContext context) async {
         ),
         if (me.fotoUrl != null)
           ListTile(
-            leading: Icon(Icons.delete_outline, color: Colors.red.shade700),
-            title: Text('Hapus foto profil', style: TextStyle(color: Colors.red.shade700)),
+            leading: Icon(Icons.delete_outline, color: warnaBuruk),
+            title: Text('Hapus foto profil', style: TextStyle(color: warnaBuruk)),
             onTap: () => Navigator.pop(ctx, 'hapus'),
           ),
         const SizedBox(height: 8),
