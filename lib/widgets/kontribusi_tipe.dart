@@ -27,13 +27,12 @@ int urutanGrup(String g) => switch (g) {
       _ => 9,
     };
 
-const _warnaGrup = {
-  'A Series': Color(0xFF2E7D32),
-  'Reno Series': Color(0xFF1565C0),
-  'Find Series': Color(0xFF6A1B9A),
-};
-
-Color warnaGrup(String g) => _warnaGrup[g] ?? const Color(0xFFEF6C00);
+Color warnaGrup(String g) => switch (g) {
+      'A Series' => warnaSeriHijau,
+      'Reno Series' => warnaSeriUtama,
+      'Find Series' => warnaSeriEmas,
+      _ => abu600,
+    };
 
 /// Kontribusi penjualan bulan berjalan per series (A / Reno / Find) dan per tipe.
 /// storeId null = semua toko di cakupan akun (atasan).

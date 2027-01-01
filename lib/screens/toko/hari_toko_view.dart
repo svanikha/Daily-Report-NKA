@@ -203,6 +203,7 @@ class HariTokoViewState extends State<HariTokoView> {
     return [
       // Pengumuman disematkan paling atas beranda
       const PengumumanBanner(),
+      if (me.isPc) HeaderTema(judul: 'Halo, ${me.nama.split(' ').first}', sorot: namaBulan(t.tanggal)),
       if (libur != null)
         InfoBanner(
           'Hari ini ${libur == 'izin' ? 'IZIN' : 'OFFDAY'}: PC tidak wajib lapor.'

@@ -251,7 +251,7 @@ class _DisplayScreenState extends State<DisplayScreen> {
     final lama = _fotoLama[id] ?? const <Map<String, dynamic>>[];
     final baru = _fotoBaru[id] ?? const <PickedPhoto>[];
     final sudah = lama.isNotEmpty;
-    final c = sudah ? warnaBaik : (baru.isNotEmpty ? Colors.blue.shade700 : abu600);
+    final c = sudah ? warnaBaik : (baru.isNotEmpty ? warnaInfo : abu600);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(

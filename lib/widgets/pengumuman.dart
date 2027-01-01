@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../theme.dart';
 import '../services/session.dart';
 import '../utils.dart';
 
@@ -57,7 +58,9 @@ class _PengumumanBannerState extends State<PengumumanBanner> {
             padding: const EdgeInsets.fromLTRB(10, 8, 10, 8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(14),
-              gradient: LinearGradient(colors: [c, Color.lerp(c, const Color(0xFFFF8F00), 0.55)!]),
+              gradient: LinearGradient(
+                colors: modeGelap ? [c, Color.lerp(c, const Color(0xFFFF8F00), 0.55)!] : const [burgundyTua, burgundyTerang],
+              ),
             ),
             child: Row(children: [
               const Icon(Icons.campaign, color: Colors.white, size: 22),

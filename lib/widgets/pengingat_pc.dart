@@ -328,7 +328,7 @@ class _RiwayatPengingatState extends State<RiwayatPengingat> {
       ic = Icons.done_all;
     } else if (r['dibaca_pada'] != null) {
       status = 'Dibaca';
-      c = Colors.blue.shade700;
+      c = warnaInfo;
       ic = Icons.done_all;
     } else if (r['push_ok'] == false) {
       status = 'HP PC belum terdaftar';

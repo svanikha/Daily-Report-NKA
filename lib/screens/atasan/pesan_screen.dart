@@ -388,7 +388,7 @@ class _PesanChatScreenState extends State<PesanChatScreen> {
                                   if (saya) ...[
                                     const SizedBox(width: 4),
                                     Icon(r['dibaca_pada'] != null ? Icons.done_all : Icons.done,
-                                        size: 14, color: r['dibaca_pada'] != null ? Colors.blue : Colors.grey),
+                                        size: 14, color: r['dibaca_pada'] != null ? warnaInfo : Colors.grey),
                                   ],
                                 ]),
                               ]),

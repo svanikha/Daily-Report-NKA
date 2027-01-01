@@ -165,6 +165,7 @@ class _StokScreenState extends State<StokScreen> {
               onPressed: () => setState(() => _ringkas = !_ringkas),
               icon: Icon(_ringkas ? Icons.edit : Icons.table_rows),
               label: Text(_ringkas ? 'Edit' : 'Ringkas'),
+              style: TextButton.styleFrom(foregroundColor: Theme.of(context).appBarTheme.foregroundColor),
             ),
         ],
       ),
@@ -316,7 +317,7 @@ class _StokScreenState extends State<StokScreen> {
         ),
         Table(
           columnWidths: const {0: FlexColumnWidth(2.2), 1: FlexColumnWidth(1.4), 2: FlexColumnWidth(0.8)},
-          border: const TableBorder(horizontalInside: BorderSide(color: Color(0xFFE4E9E7), width: 0.6)),
+          border: TableBorder(horizontalInside: BorderSide(color: abu200, width: 0.6)),
           defaultVerticalAlignment: TableCellVerticalAlignment.middle,
           children: rows,
         ),

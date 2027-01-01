@@ -119,7 +119,7 @@ class _KontribusiBayarState extends State<KontribusiBayar> {
           else ...[
             _bar('Cash', cash, total, warnaBaik),
             for (final e in perCash.entries) _sub(e.key == '-' ? 'Tanpa detail' : e.key, e.value, total),
-            _bar('Kredit', kredit, total, Colors.indigo),
+            _bar('Kredit', kredit, total, warnaSeriUtama),
             for (final e in leasing) _sub(e.key, e.value, total, dariKredit: kredit),
             if (tanpa > 0) _bar('Tanpa keterangan', tanpa, total, Colors.grey),
             const Divider(),

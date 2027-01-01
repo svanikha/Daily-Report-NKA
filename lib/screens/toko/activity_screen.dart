@@ -110,6 +110,7 @@ class _ActivityScreenState extends State<ActivityScreen> {
             )),
             icon: const Icon(Icons.history),
             label: const Text('Riwayat cek limit'),
+            style: TextButton.styleFrom(foregroundColor: Theme.of(context).appBarTheme.foregroundColor),
           ),
         ],
       ),

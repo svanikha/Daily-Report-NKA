@@ -177,7 +177,7 @@ class _KalenderPenjualanState extends State<KalenderPenjualan> {
     } else {
       bg = abu200;
     }
-    final fg = !off && !nosell && kuat > 0.6 ? Colors.white : teks87;
+    final fg = !off && !nosell && kuat > 0.85 ? Colors.white : teks87;
     return InkWell(
       onTap: future || widget.onSelect == null ? null : () => widget.onSelect!(d),
       borderRadius: BorderRadius.circular(6),

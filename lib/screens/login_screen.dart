@@ -4,8 +4,8 @@ import 'package:supabase_flutter/supabase_flutter.dart' hide Session;
 
 import '../services/presence_service.dart';
 import '../services/session.dart';
-import '../theme.dart';
 import '../utils.dart';
+import '../widgets/beranda_ringkas.dart';
 import '../widgets/widgets.dart';
 import 'session_gate.dart';
 
@@ -147,15 +147,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 ? ErrorRetry(error: 'Tidak bisa terhubung ke server.\n$_loadError', onRetry: _load)
                 : ListView(padding: const EdgeInsets.all(24), children: [
                     const SizedBox(height: 24),
-                    const Icon(Icons.assignment_turned_in, size: 64, color: renoBlue),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Daily Report NKA',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold, color: renoBlue),
-                    ),
-                    const Text('Erafone · OPPO Big Sampit', textAlign: TextAlign.center),
-                    const SizedBox(height: 32),
+                    const HeaderTema(judul: 'Daily Report', sorot: 'NKA · Erafone', tinggi: 148),
+                    const SizedBox(height: 24),
                     if (kIsWeb)
                       const InfoBanner(
                         'Versi web untuk TL, Trainer, dan PIC NKA. Product Consultant memakai aplikasi di HP.',

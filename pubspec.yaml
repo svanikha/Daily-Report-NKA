@@ -41,4 +41,19 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/latar_reno17.jpg
+    - assets/latar_burgundy.jpg
+    - assets/ollie_kambing.png
+    - assets/logo_big_sampit.png
+
+  # Huruf tema Burgundy 2027 (lisensi OFL, lihat assets/fonts/OFL.txt)
+  fonts:
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-500.ttf
+          weight: 500
+        - asset: assets/fonts/Figtree-700.ttf
+          weight: 700
+        - asset: assets/fonts/Figtree-800.ttf
+          weight: 800
+        - asset: assets/fonts/Figtree-900.ttf
+          weight: 900

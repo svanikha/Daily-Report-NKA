@@ -11,6 +11,7 @@ import '../../services/push_service.dart';
 import '../../services/session.dart';
 import '../../services/update_service.dart';
 import '../../utils.dart';
+import '../../widgets/beranda_ringkas.dart';
 import '../../widgets/banding_penjualan.dart';
 import '../../widgets/kalender_penjualan.dart';
 import '../../widgets/pengumuman.dart';
@@ -280,6 +281,7 @@ class _AtasanHomeState extends State<AtasanHome> {
     final out = <Widget>[
       // Pengumuman disematkan paling atas beranda
       const PengumumanBanner(),
+      HeaderTema(judul: 'Halo, ${me.nama.split(' ').first}', sorot: namaBulan(_tanggal)),
       if (_toko.length > 1)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),

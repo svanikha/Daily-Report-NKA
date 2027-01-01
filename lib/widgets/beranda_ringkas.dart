@@ -6,6 +6,47 @@ import '../theme.dart';
 import '../utils.dart';
 import 'sell_out_card.dart';
 
+/// Header tema: gradasi burgundy, logo di kiri atas, Ollie kambing di kanan. Satu per layar.
+class HeaderTema extends StatelessWidget {
+  final String judul;
+
+  /// Baris kedua berwarna emas.
+  final String sorot;
+  final double tinggi;
+  const HeaderTema({super.key, required this.judul, required this.sorot, this.tinggi = 116});
+
+  @override
+  Widget build(BuildContext context) {
+    final huruf = TextStyle(fontSize: tinggi * 0.19, height: 1.15, fontWeight: FontWeight.w800, color: teksTerang);
+    return Container(
+      constraints: BoxConstraints(minHeight: tinggi),
+      margin: const EdgeInsets.all(4),
+      padding: const EdgeInsets.fromLTRB(18, 8, 12, 8),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(22),
+        gradient: const RadialGradient(
+          center: Alignment(0.56, 1),
+          radius: 2.4,
+          colors: [burgundyTerang, burgundy, burgundyPekat],
+          stops: [0, 0.42, 1],
+        ),
+      ),
+      child: Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Image.asset('assets/logo_big_sampit.png', height: 15, semanticLabel: 'OPPO Big Sampit'),
+            SizedBox(height: tinggi * 0.1),
+            Text(judul, maxLines: 1, overflow: TextOverflow.ellipsis, style: huruf),
+            Text(sorot, maxLines: 1, overflow: TextOverflow.ellipsis, style: huruf.copyWith(color: emasTerang)),
+          ]),
+        ),
+        const SizedBox(width: 8),
+        Image.asset('assets/ollie_kambing.png', height: tinggi - 16, excludeFromSemantics: true),
+      ]),
+    );
+  }
+}
+
 /// Kartu utama beranda: unit HP bulan ini terhadap target, dengan kebutuhan per hari kerja.
 class PenjualanUtamaCard extends StatelessWidget {
   final Map<String, dynamic> hari;
@@ -38,9 +79,10 @@ class PenjualanUtamaCard extends StatelessWidget {
       ket = 'Kurang ${angka(kurang)} unit · sisa ${hk.sisaHariKerja} hari kerja · '
           'perlu ${angka(hk.perHari(tgt, unit).ceil())} unit/hari';
     }
-    const putih = TextStyle(color: Colors.white, fontSize: 13);
+    const putih = TextStyle(color: teksTerang, fontSize: 13);
+    final sorot = modeGelap ? Colors.white : emasTerang;
     return Card(
-      color: modeGelap ? const Color(0xFF1F4735) : renoBlue,
+      color: modeGelap ? const Color(0xFF1F4735) : burgundy,
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -49,15 +91,15 @@ class PenjualanUtamaCard extends StatelessWidget {
             Row(children: [
               const Expanded(child: Text('Penjualan HP bulan ini', style: putih)),
               if (tgt > 0) Text(pctStr(unit, tgt), style: putih.copyWith(fontWeight: FontWeight.bold)),
-              const Icon(Icons.chevron_right, color: Colors.white, size: 20),
+              const Icon(Icons.chevron_right, color: teksTerang, size: 20),
             ]),
             const SizedBox(height: 4),
             Text.rich(
               TextSpan(children: [
-                TextSpan(text: angka(unit), style: const TextStyle(fontSize: 40, fontWeight: FontWeight.bold, height: 1.1)),
+                TextSpan(text: angka(unit), style: TextStyle(fontSize: 40, fontWeight: FontWeight.w900, height: 1.1, color: sorot)),
                 TextSpan(text: tgt > 0 ? ' / ${angka(tgt)} unit' : ' unit', style: const TextStyle(fontSize: 16)),
               ]),
-              style: const TextStyle(color: Colors.white),
+              style: const TextStyle(color: teksTerang),
             ),
             if (tgt > 0) ...[
               const SizedBox(height: 10),
@@ -66,7 +108,7 @@ class PenjualanUtamaCard extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: (unit / tgt).clamp(0, 1).toDouble(),
                   minHeight: 10,
-                  color: Colors.white,
+                  color: sorot,
                   backgroundColor: Colors.white.withValues(alpha: 0.28),
                 ),
               ),

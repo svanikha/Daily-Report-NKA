@@ -51,7 +51,7 @@ Color pctColor(double p) {
 Color statusColor(String? s) {
   switch (s) {
     case 'Asking':
-      return Colors.blue.shade700;
+      return warnaInfo;
     case 'Probing':
       return warnaWaspada;
     case 'Closing':
@@ -197,7 +197,7 @@ class SectionHeader extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 16, 4, 6),
       child: Row(children: [
-        Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold))),
+        Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w800, color: modeGelap ? null : burgundyTua))),
         if (trailing != null) trailing!,
       ]),
     );
@@ -247,11 +247,12 @@ class ErrorRetry extends StatelessWidget {
 class InfoBanner extends StatelessWidget {
   final String text;
   final IconData icon;
-  final Color color;
-  const InfoBanner(this.text, {super.key, this.icon = Icons.info_outline, this.color = Colors.blueGrey});
+  final Color? color;
+  const InfoBanner(this.text, {super.key, this.icon = Icons.info_outline, this.color});
 
   @override
   Widget build(BuildContext context) {
+    final color = this.color ?? (modeGelap ? Colors.blueGrey.shade200 : teksLembut);
     return Container(
       margin: const EdgeInsets.fromLTRB(4, 0, 4, 8),
       padding: const EdgeInsets.all(12),

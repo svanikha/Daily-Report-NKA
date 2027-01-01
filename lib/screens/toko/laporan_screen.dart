@@ -148,8 +148,8 @@ class LaporanCard extends StatelessWidget {
   static Color get _ink => warnaLaporan.tinta;
   static Color get _muted => warnaLaporan.redup;
   static Color get _aksen => warnaLaporan.aksen;
-  static const _red = Color(0xFFC62828);
-  static const _green = Color(0xFF2E7D32);
+  static const _red = Color(0xFFB3321F);
+  static const _green = Color(0xFF1B7A43);
 
   @override
   Widget build(BuildContext context) {
@@ -192,7 +192,7 @@ class LaporanCard extends StatelessWidget {
                 style: TextStyle(color: Colors.white70, fontSize: 11, letterSpacing: 1.5, fontWeight: FontWeight.w600)),
             const SizedBox(height: 2),
             Text('${r['toko'] ?? ''}'.toUpperCase(),
-                style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                style: const TextStyle(color: emasTerang, fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(hariTgl(tanggal), style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w600)),
             Text('PC: ${r['pc'] ?? 'Non PC'}', style: const TextStyle(color: Colors.white, fontSize: 12)),

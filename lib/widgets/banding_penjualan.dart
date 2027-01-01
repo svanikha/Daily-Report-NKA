@@ -312,7 +312,7 @@ class _GrafikBandingState extends State<GrafikBanding> {
       Wrap(spacing: 14, runSpacing: 2, children: [
         Text('Tgl $hari', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
         _legenda(utama, '${d.bulanKini}: ${isi(kini)}'),
-        _legenda(abu600, '${d.bulanLalu}: ${isi(lalu)}'),
+        _legenda(warnaBulanLalu, '${d.bulanLalu}: ${isi(lalu)}'),
       ]),
       const SizedBox(height: 8),
       LayoutBuilder(builder: (context, c) {
@@ -337,7 +337,7 @@ class _GrafikBandingState extends State<GrafikBanding> {
                 totalHari: totalHari,
                 hari: hari,
                 warnaKini: utama,
-                warnaLalu: abu600,
+                warnaLalu: warnaBulanLalu,
                 garis: abu200,
                 tulisan: abu700,
                 kartu: Theme.of(context).cardTheme.color ?? Colors.white,
@@ -401,7 +401,7 @@ class _PelukisBanding extends CustomPainter {
 
     void teks(String s, Offset p, {bool rataKanan = false, bool tengah = false}) {
       final t = TextPainter(
-        text: TextSpan(text: s, style: TextStyle(fontSize: 11, color: tulisan)),
+        text: TextSpan(text: s, style: TextStyle(fontFamily: 'Figtree', fontSize: 11, color: tulisan)),
         textDirection: TextDirection.ltr,
       )..layout();
       final dx = rataKanan ? p.dx - t.width : (tengah ? p.dx - t.width / 2 : p.dx);

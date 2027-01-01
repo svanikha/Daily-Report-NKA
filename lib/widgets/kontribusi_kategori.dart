@@ -5,12 +5,12 @@ import '../services/session.dart';
 import '../utils.dart';
 
 const _urutan = ['Walk-in', 'Databased', 'Online', 'Belum diisi'];
-const _warna = {
-  'Walk-in': Color(0xFF2E7D32),
-  'Databased': Color(0xFF1565C0),
-  'Online': Color(0xFF6A1B9A),
-  'Belum diisi': Color(0xFF9E9E9E),
-};
+Map<String, Color> get _warna => {
+      'Walk-in': warnaSeriHijau,
+      'Databased': warnaSeriUtama,
+      'Online': warnaSeriEmas,
+      'Belum diisi': const Color(0xFF9E9E9E),
+    };
 const _ikon = {
   'Walk-in': Icons.directions_walk,
   'Databased': Icons.contacts,

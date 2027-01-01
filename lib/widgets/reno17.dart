@@ -119,9 +119,9 @@ class _Reno17CardState extends State<Reno17Card> {
           const SizedBox(height: 8),
           IntrinsicHeight(
             child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Expanded(child: _kotak('PO', poB, toNum(r['po_hari']), estPo, poT, Colors.indigo)),
+              Expanded(child: _kotak('PO', poB, toNum(r['po_hari']), estPo, poT, warnaSeriUtama)),
               const SizedBox(width: 8),
-              Expanded(child: _kotak('Sell out', soB, toNum(r['so_hari']), estSo, soT, Colors.teal.shade700)),
+              Expanded(child: _kotak('Sell out', soB, toNum(r['so_hari']), estSo, soT, warnaSeriEmas)),
             ]),
           ),
           const SizedBox(height: 6),
